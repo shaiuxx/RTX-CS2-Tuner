@@ -13,10 +13,21 @@ RTX CS2 Tuner configures Counter-Strike 2 driver-level profile settings directly
 - **Driver Settings Only**: Only modifies Counter-Strike 2 profile settings inside the official NVIDIA driver settings database.
 - **No Game File or Memory Changes**: Does not touch Counter-Strike 2 game files, does not inject DLLs, does not hook DirectX, does not read or write game memory, and does not run in the background while you play.
 
+## Choose a version
+
+Both versions have the same features and run on 64-bit Windows.
+
+| Download | .NET requirement |
+| --- | --- |
+| `RTXCS2Tuner-Portable.exe` | Includes the .NET runtime. No separate installation is needed. |
+| `RTXCS2Tuner-Lite.exe` | Requires **.NET 8 Desktop Runtime (Windows x64)**. [Download it from Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/8.0). |
+
+For **Lite**, select **.NET Desktop Runtime 8.0** → **Windows** → **x64**. If the app prompts you to install or update .NET, run the installer and reopen Lite. The classic .NET Framework included with Windows does not satisfy this requirement. You do not need Visual Studio or the .NET SDK to run either version.
+
 ## How to Use
 
 1. **Close Counter-Strike 2** if it is running (NVIDIA loads driver profile settings when the game starts).
-2. **Launch `RTXCS2Tuner.exe`** and accept the Windows Administrator prompt (required by NVIDIA's driver profile service to save changes).
+2. **Launch the Portable or Lite executable** and accept the Windows Administrator prompt (required by NVIDIA's driver profile service to save changes).
 3. **Automatic First-Launch Backup**: On your first launch, the app detects your RTX GPU and automatically saves your current Counter-Strike 2 driver settings to `%AppData%\RTXCS2Tuner\initial_cs2_backup.json` before anything is changed.
 4. **Apply Settings (`Tune CS2`)**: Click **Tune CS2**. Once the status confirms the profile has been tuned, **close the app** and launch Counter-Strike 2.
    - *Note:* You do **not** need to run the app every time you play. Only re-run **Tune CS2** after updating or reinstalling your NVIDIA GPU driver.
