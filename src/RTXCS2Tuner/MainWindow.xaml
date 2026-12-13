@@ -1,0 +1,129 @@
+<Window x:Class="RTXCS2Tuner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RTX CS2 Tuner"
+        Width="490"
+        Height="404"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgMainBrush}"
+        FontFamily="Segoe UI"
+        Loaded="Window_Loaded"
+        SourceInitialized="Window_SourceInitialized">
+    <Grid Margin="22,18,22,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="RTX CS2 Tuner"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center" />
+            <Border x:Name="SeriesBadge"
+                    Grid.Column="1"
+                    Background="#1D2712"
+                    BorderBrush="#3C5A14"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="10,4"
+                    VerticalAlignment="Center">
+                <TextBlock x:Name="SeriesBadgeText"
+                           Text="Detecting..."
+                           Foreground="#9EE022"
+                           FontSize="12"
+                           FontWeight="SemiBold" />
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Background="{StaticResource BgCardBrush}"
+                BorderBrush="{StaticResource BorderCardBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="14,11">
+            <StackPanel>
+                <TextBlock Text="DETECTED GRAPHICS CARD"
+                           Foreground="#6E778A"
+                           FontSize="10.5"
+                           FontWeight="SemiBold" />
+                <TextBlock x:Name="GpuNameText"
+                           Text="Checking installed GPU..."
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontSize="14.5"
+                           FontWeight="SemiBold"
+                           Margin="0,3,0,0"
+                           TextTrimming="CharacterEllipsis" />
+                <TextBlock x:Name="BackupPathText"
+                           Text="Preparing AppData backup..."
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="11.5"
+                           Margin="0,5,0,0"
+                           TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="4"
+                Background="#131720"
+                BorderBrush="#222836"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12,9">
+            <StackPanel>
+                <TextBlock Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="11.5"
+                           LineHeight="16"
+                           TextWrapping="Wrap"
+                           Text="Modifies official NVIDIA driver profile entries, including undocumented hidden settings for each RTX 20, 30, 40, and 50 Series generation not exposed in driver menus or NVIDIA Profile Inspector. Does not touch CS2 game files, memory, or run in the background." />
+                <TextBlock Foreground="#7E879B"
+                           FontSize="11"
+                           LineHeight="15.5"
+                           Margin="0,5,0,0"
+                           TextWrapping="Wrap"
+                           Text="How to use: Close CS2 first, click Tune CS2 (or Restore My Defaults), then close this app and launch CS2. Re-apply after driver updates." />
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="StatusText"
+                   Grid.Row="6"
+                   Text="Initializing..."
+                   Foreground="{StaticResource TextSecondaryBrush}"
+                   FontSize="12.5"
+                   TextWrapping="Wrap" />
+
+        <Grid Grid.Row="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="RestoreButton"
+                    Grid.Column="0"
+                    Content="Restore My Defaults"
+                    Style="{StaticResource SecondaryActionButton}"
+                    IsEnabled="False"
+                    Click="RestoreButton_Click" />
+
+            <Button x:Name="TuneButton"
+                    Grid.Column="2"
+                    Content="Tune CS2"
+                    Style="{StaticResource PrimaryActionButton}"
+                    IsEnabled="False"
+                    Click="TuneButton_Click" />
+        </Grid>
+    </Grid>
+</Window>
