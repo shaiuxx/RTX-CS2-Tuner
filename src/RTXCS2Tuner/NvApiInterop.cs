@@ -47,11 +47,10 @@ internal static class NvApiInterop
     private const int OffsetCurrentValue = 8220;
 
     private const int OffsetProfileGpuSupport = 4100;
-    private const int OffsetProfileIsPredefined = 4104;
     private const int OffsetProfileNumOfSettings = 4112;
 
     private const int NvApiEndEnumeration = -7;
-    private const int NvApiSettingNotFound = -185;
+    private const int NvApiSettingNotFound = -160;
 
     [DllImport("nvapi64.dll", EntryPoint = "nvapi_QueryInterface", CallingConvention = CallingConvention.Cdecl)]
     private static extern IntPtr QueryInterface(uint id);
@@ -102,7 +101,10 @@ internal static class NvApiInterop
     private delegate int DrsEnumSettingsDelegate(IntPtr session, IntPtr profile, uint startIndex, ref uint count, IntPtr settingsArrayPtr);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int DrsGetSettingInternalDelegate(IntPtr session, IntPtr profile, uint settingId, IntPtr settingPtr, ref uint reserved);
+    private delegate int DrsEnumAvailableValuesDelegate(uint id, ref uint count, IntPtr values);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate int DrsGetSettingDelegate(IntPtr session, IntPtr profile, uint settingId, IntPtr settingPtr);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate int DrsGetSettingNameDelegate(uint settingId, [Out] byte[] name);
@@ -115,9 +117,6 @@ internal static class NvApiInterop
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate int DrsRestoreProfileDefaultSettingDelegate(IntPtr session, IntPtr profile, uint settingId);
-
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int DrsRestoreProfileDefaultDelegate(IntPtr session, IntPtr profile);
 
     private static bool _initialized;
     private static readonly object SyncRoot = new();
@@ -137,12 +136,12 @@ internal static class NvApiInterop
     private static DrsCreateApplicationDelegate? _createApp;
     private static DrsGetProfileInfoDelegate? _getProfileInfo;
     private static DrsEnumSettingsDelegate? _enumSettings;
-    private static DrsGetSettingInternalDelegate? _getSetting;
+    private static DrsEnumAvailableValuesDelegate? _availableValues;
+    private static DrsGetSettingDelegate? _readSetting;
     private static DrsGetSettingNameDelegate? _getSettingName;
     private static DrsSetSettingInternalDelegate? _setSetting;
     private static DrsDeleteProfileSettingDelegate? _deleteProfileSetting;
     private static DrsRestoreProfileDefaultSettingDelegate? _restoreProfileDefaultSetting;
-    private static DrsRestoreProfileDefaultDelegate? _restoreProfileDefault;
 
     private static T? Resolve<T>(uint id) where T : Delegate
     {
@@ -192,12 +191,12 @@ internal static class NvApiInterop
             _createApp = Resolve<DrsCreateApplicationDelegate>(0x4347A9DEu);
             _getProfileInfo = Resolve<DrsGetProfileInfoDelegate>(0x61CD6FD6u);
             _enumSettings = Resolve<DrsEnumSettingsDelegate>(0xCFD6983Eu);
-            _getSetting = Resolve<DrsGetSettingInternalDelegate>(0xEA99498Du);
+            _availableValues = Resolve<DrsEnumAvailableValuesDelegate>(0x2EC39F90u);
+            _readSetting = Resolve<DrsGetSettingDelegate>(0x73BF8338u);
             _getSettingName = Resolve<DrsGetSettingNameDelegate>(0xD61CBE6Eu);
             _setSetting = Resolve<DrsSetSettingInternalDelegate>(0x8A2CF5F5u);
-            _deleteProfileSetting = Resolve<DrsDeleteProfileSettingDelegate>(0xD20D29DFu);
-            _restoreProfileDefaultSetting = Resolve<DrsRestoreProfileDefaultSettingDelegate>(0x7DD5B261u);
-            _restoreProfileDefault = Resolve<DrsRestoreProfileDefaultDelegate>(0xFA5F6134u);
+            _deleteProfileSetting = Resolve<DrsDeleteProfileSettingDelegate>(0xE4A26362u);
+            _restoreProfileDefaultSetting = Resolve<DrsRestoreProfileDefaultSettingDelegate>(0x53F0381Eu);
 
             _initialized = _createSession is not null
                 && _destroySession is not null
@@ -352,33 +351,94 @@ internal static class NvApiInterop
         return RtxSeries.Unsupported;
     }
 
-    public static (bool ProfileExisted, List<SavedSettingEntry> Settings) ReadCurrentCs2Snapshot()
+    public static BackupPayload ReadProfile()
     {
         return WithSession(session =>
         {
-            if (!TryFindCs2Profile(session, out IntPtr profile))
+            bool found = TryFindCs2Profile(session, out IntPtr profile);
+            var profileIds = new HashSet<uint>();
+            var overrides = found ? EnumerateUserOverrides(session, profile, profileIds).ToDictionary(x => x.Id) : new();
+            var values = new List<DriverValue>();
+            // NVDRS_SETTING_VALUES contains one default plus 100 value unions (4-byte packing).
+            const int availableSize = 12 + 101 * (BinaryMaxBytes + 4);
+            IntPtr buffer = AllocZeroed(availableSize);
+            try
             {
-                return (false, new List<SavedSettingEntry>());
-            }
+                foreach (uint id in ProfileCatalog.AllIds.Union(profileIds))
+                {
+                    string name = SettingName(id);
+                    if (overrides.TryGetValue(id, out var local))
+                    {
+                        values.Add(new(id, name, "CS2", local));
+                        continue;
+                    }
 
-            return (true, EnumerateUserOverrides(session, profile));
+                    if (!found)
+                    {
+                        values.Add(new(id, name, "No profile", null));
+                        continue;
+                    }
+                    if (_readSetting is null) throw new InvalidOperationException("NVIDIA setting reader unavailable.");
+                    ZeroBuffer(buffer, SettingStructSize);
+                    Marshal.WriteInt32(buffer, 0, unchecked((int)SettingStructVersion));
+                    int status = _readSetting(session, profile, id, buffer);
+                    if (status == NvApiSettingNotFound)
+                    {
+                        SavedSettingEntry? fallback = null;
+                        uint count = 100;
+                        Marshal.WriteInt32(buffer, 0, (1 << 16) | availableSize);
+                        if (_availableValues?.Invoke(id, ref count, buffer) == 0)
+                        {
+                            int type = Marshal.ReadInt32(buffer, 8);
+                            fallback = (DrsValueType)type switch
+                            {
+                                DrsValueType.Dword => new(id, type, Dword: unchecked((uint)Marshal.ReadInt32(buffer, 12))),
+                                DrsValueType.Qword => new(id, type, Qword: unchecked((ulong)Marshal.ReadInt64(buffer, 12))),
+                                _ => null
+                            };
+                        }
+                        values.Add(new(id, name, fallback is null ? "Not set" : "Driver default", fallback));
+                        continue;
+                    }
+                    if (status != 0) throw new InvalidOperationException($"Cannot back up 0x{id:X8} ({status}).");
+                    int location = Marshal.ReadInt32(buffer, OffsetSettingLocation);
+                    bool predefined = Marshal.ReadInt32(buffer, OffsetIsCurrentPredefined) != 0;
+                    string source = location switch
+                    {
+                        0 => predefined ? "NVIDIA" : "CS2",
+                        1 => "Global",
+                        2 => "Base",
+                        3 => "Default",
+                        _ => "Inherited"
+                    };
+                    var value = ReadValueFromSettingStruct(buffer, id, Marshal.ReadInt32(buffer, OffsetSettingType));
+                    if (location == 0 && !predefined) overrides[id] = value;
+                    values.Add(new(id, name, source, value));
+                }
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(buffer);
+            }
+            return new BackupPayload(DateTimeOffset.UtcNow, found, overrides.Values.ToList()) { DriverValues = values };
         });
     }
 
-    public static string DescribeSetting(uint id)
+    public static string DescribeSetting(uint id) => $"{SettingName(id)} (0x{id:X8})";
+
+    public static string SettingName(uint id)
     {
-        string label = $"0x{id:X8}";
         var buffer = new byte[UnicodeBytes];
         if (_getSettingName is not null && _getSettingName(id, buffer) == 0)
         {
             string name = Encoding.Unicode.GetString(buffer).Split('\0', 2)[0].Trim();
-            if (name.Length > 0)
+            if (name.Length > 0 && !name.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
             {
-                return $"{name} ({label})";
+                return name;
             }
         }
 
-        return label;
+        return ProfileCatalog.FallbackName(id);
     }
 
     public static void ApplySeriesProfile(IReadOnlyList<SavedSettingEntry> settings,
@@ -388,50 +448,13 @@ internal static class NvApiInterop
         {
             IntPtr profile = FindOrCreateCs2Profile(session);
 
-            log.Report($"Checking {excludedIds.Count} settings excluded from this GPU profile...");
+            if (excludedIds.Count > 0) log.Report($"Removing {excludedIds.Count} CS2 overrides...");
             foreach (uint excludedId in excludedIds)
             {
                 ClearSingleOverride(session, profile, excludedId);
             }
 
             WriteAndSave(session, profile, settings, log);
-            return 0;
-        });
-    }
-
-    public static void RestoreSnapshot(bool profileExistedAtFirstBoot, IReadOnlyList<SavedSettingEntry> savedSettings,
-        IProgress<string> log)
-    {
-        WithSession(session =>
-        {
-            if (!TryFindCs2Profile(session, out IntPtr profile))
-            {
-                if (!profileExistedAtFirstBoot || savedSettings.Count == 0)
-                {
-                    return 0;
-                }
-
-                profile = FindOrCreateCs2Profile(session);
-            }
-
-            log.Report("Resetting the CS2 profile before restoring the backup...");
-            bool isPredefined = IsProfilePredefined(session, profile);
-            if (isPredefined && _restoreProfileDefault is not null)
-            {
-                int restoreStatus = _restoreProfileDefault(session, profile);
-                if (restoreStatus != 0)
-                {
-                    throw new InvalidOperationException($"DRS restore failed with status {restoreStatus}.");
-                }
-            }
-
-            var remainingOverrides = EnumerateUserOverrides(session, profile);
-            foreach (var item in remainingOverrides)
-            {
-                ClearSingleOverride(session, profile, item.Id);
-            }
-
-            WriteAndSave(session, profile, savedSettings, log);
             return 0;
         });
     }
@@ -594,25 +617,6 @@ internal static class NvApiInterop
         return createdProfile;
     }
 
-    private static bool IsProfilePredefined(IntPtr session, IntPtr profile)
-    {
-        IntPtr infoBuf = AllocZeroed(ProfileStructSize);
-        try
-        {
-            Marshal.WriteInt32(infoBuf, 0, unchecked((int)ProfileStructVersion));
-            if (_getProfileInfo!(session, profile, infoBuf) != 0)
-            {
-                return false;
-            }
-
-            return Marshal.ReadInt32(infoBuf, OffsetProfileIsPredefined) != 0;
-        }
-        finally
-        {
-            Marshal.FreeHGlobal(infoBuf);
-        }
-    }
-
     private static uint GetProfileSettingCount(IntPtr session, IntPtr profile)
     {
         IntPtr infoBuf = AllocZeroed(ProfileStructSize);
@@ -633,7 +637,7 @@ internal static class NvApiInterop
         }
     }
 
-    private static List<SavedSettingEntry> EnumerateUserOverrides(IntPtr session, IntPtr profile)
+    private static List<SavedSettingEntry> EnumerateUserOverrides(IntPtr session, IntPtr profile, HashSet<uint> profileIds)
     {
         var results = new List<SavedSettingEntry>();
         uint total = GetProfileSettingCount(session, profile);
@@ -661,6 +665,9 @@ internal static class NvApiInterop
             for (int i = 0; i < fetched; i++)
             {
                 IntPtr itemPtr = IntPtr.Add(arrayBuf, i * SettingStructSize);
+                uint id = unchecked((uint)Marshal.ReadInt32(itemPtr, OffsetSettingId));
+                if (id == 0) continue;
+                profileIds.Add(id);
                 int location = Marshal.ReadInt32(itemPtr, OffsetSettingLocation);
                 uint isPredefined = unchecked((uint)Marshal.ReadInt32(itemPtr, OffsetIsCurrentPredefined));
                 if (location != 0 || isPredefined != 0)
@@ -668,7 +675,6 @@ internal static class NvApiInterop
                     continue;
                 }
 
-                uint id = unchecked((uint)Marshal.ReadInt32(itemPtr, OffsetSettingId));
                 int type = Marshal.ReadInt32(itemPtr, OffsetSettingType);
                 results.Add(ReadValueFromSettingStruct(itemPtr, id, type));
             }
@@ -733,41 +739,11 @@ internal static class NvApiInterop
 
     private static void ClearSingleOverride(IntPtr session, IntPtr profile, uint settingId)
     {
-        if (_restoreProfileDefaultSetting is not null)
-        {
-            _restoreProfileDefaultSetting(session, profile, settingId);
-        }
-
-        if (_getSetting is not null && _deleteProfileSetting is not null)
-        {
-            IntPtr settingBuf = AllocZeroed(SettingStructSize);
-            try
-            {
-                Marshal.WriteInt32(settingBuf, 0, unchecked((int)SettingStructVersion));
-                uint reserved = 0;
-                int status = _getSetting(session, profile, settingId, settingBuf, ref reserved);
-                if (status == 0)
-                {
-                    int location = Marshal.ReadInt32(settingBuf, OffsetSettingLocation);
-                    uint isPredefined = unchecked((uint)Marshal.ReadInt32(settingBuf, OffsetIsCurrentPredefined));
-                    if (location == 0 && isPredefined == 0)
-                    {
-                        _deleteProfileSetting(session, profile, settingId);
-                    }
-                }
-            }
-            finally
-            {
-                Marshal.FreeHGlobal(settingBuf);
-            }
-        }
-        else if (_deleteProfileSetting is not null)
-        {
-            int status = _deleteProfileSetting(session, profile, settingId);
-            if (status != 0 && status != NvApiSettingNotFound)
-            {
-            }
-        }
+        // Reset only this override. Do not reset other settings in the CS2 profile.
+        int? status = _restoreProfileDefaultSetting?.Invoke(session, profile, settingId);
+        if (status != 0) status = _deleteProfileSetting?.Invoke(session, profile, settingId);
+        if (status != 0)
+            throw new InvalidOperationException($"Unable to remove override 0x{settingId:X8} ({status}).");
     }
 
     private static void WriteDwordSetting(IntPtr session, IntPtr profile, uint id, uint value)

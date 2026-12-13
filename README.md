@@ -20,15 +20,39 @@ RTX CS2 Tuner configures Counter-Strike 2 driver-level profile settings directly
 3. **Automatic First-Launch Backup**: On your first launch, the app detects your RTX GPU and automatically saves your current Counter-Strike 2 driver settings to `%AppData%\RTXCS2Tuner\initial_cs2_backup.json` before anything is changed.
 4. **Apply Settings (`Tune CS2`)**: Click **Tune CS2**. Once the status confirms the profile has been tuned, **close the app** and launch Counter-Strike 2.
    - *Note:* You do **not** need to run the app every time you play. Only re-run **Tune CS2** after updating or reinstalling your NVIDIA GPU driver.
-5. **Revert Anytime (`Restore My Defaults`)**: With Counter-Strike 2 closed, open `RTXCS2Tuner.exe` and click **Restore My Defaults** to restore the exact Counter-Strike 2 driver settings backed up on your first launch.
+5. **Restore My Defaults** opens a preview. Choose the initial settings or undo the last tune, review the changes, then confirm. Cancel to leave the driver untouched.
+
+## Tune options and preview
+
+Both Keep checkboxes start unchecked on every launch. The pending count reflects changes to CS2 overrides. An override can have the same value as an inherited setting. **Tune CS2** checks the live profile again before writing. The checkboxes apply only to tuning.
+
+- **Keep Reflex config** preserves the driver's low latency mode, experimental low latency flags, ultra low latency and pre-render limit. The [in-game NVIDIA Reflex option](https://www.nvidia.com/en-us/geforce/news/gfecnt/20239/counter-strike-2-released-featuring-nvidia-reflex/) is managed by CS2 and is never edited by this tool.
+- **Keep Gsync** skips all seven G-SYNC and variable refresh rate entries in the preset, including inherited values. The separate vertical sync setting remains part of the preset.
+
+**Advanced** opens a side panel listing the current value, source, preset value and proposed action for each setting. All entries start enabled. Uncheck an entry to preserve it, including entries that would otherwise be cleared. **All** and **None** apply to visible, unlocked rows. The Keep options temporarily lock their respective groups. Selections survive closing the panel and reset on the next launch.
+
+The app uses NVIDIA driver names when available. Additional labels were adapted from the [NVIDIA Profile Inspector settings reference](https://nvprofileinspector.com/settings/) by nvprofileinspector.com, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Settings without a verified name are labeled as undocumented and identified by hexadecimal ID.
+
+## Two backups
+
+The app maintains two files in `%AppData%\RTXCS2Tuner\`.
+
+- `initial_cs2_backup.json` captures the original CS2 overrides, the driver values and their sources. Older files containing only overrides can be expanded once if the live overrides still match and no applied backup exists. The original values and date are retained. The additional values have their own capture time.
+- `applied_cs2_backup.json` saves the pre-tune values and affected IDs before driver writes. Until verification succeeds, it is marked pending and can be used for recovery. A successful tune adds the verified state and selected options. A tune with zero changes leaves both files intact.
+
+On startup, the app compares the current values and sources with both snapshots. The pending count uses the currently selected options, so it can be nonzero even if the last tune still matches.
+
+**Original backup** restores settings covered by this tool. **Before last tune** covers only the IDs in the last tuning operation. Both leave unrelated profile entries alone. The app restores inherited values by removing CS2 overrides. If a known inherited value has changed, the app uses a CS2-specific override to reproduce the saved value. No global settings are changed. Where NVAPI reports no value or default, the backup records the absence of a value. The tool cannot recover a historical value the driver never exposed.
+
+Older installations may have a recovery copy of the original in `%LocalAppData%\RTXCS2Tuner\initial_cs2_backup.original.json`. This file remains a read-only fallback. New installations do not create it. If only the applied snapshot survives, the app blocks tuning until the original is recovered. When no files exist, a match on at least 90% of shared, non-optional preset values is treated as evidence of previous tuning. This detection is a heuristic.
 
 ## Activity log
 
-**Tune CS2** and **Restore My Defaults** show progress and reload the profile after saving. The log lists changes to CS2 overrides, with the previous and saved values. A verification warning shows any difference between the requested and saved values.
+**Show log** expands the session log, which starts hidden. **Tune CS2** and **Restore My Defaults** show progress and reload the profile after saving. The log lists changes to CS2 overrides, with the previous and saved values. A verification warning shows any difference between the requested and saved values.
 
-**Compare backup** shows differences between the initial backup and the current profile without writing settings. This includes changes made outside the app. **Copy log** copies the current session to the clipboard. The log clears when the app closes.
+**Compare backup** shows differences from the original and the last applied profile without writing settings. This includes changes made outside the app. **Copy log** copies the current session to the clipboard. The log clears when the app closes.
 
-NVIDIA provides names for some settings. Others appear by hexadecimal ID only. `no override` means CS2 has no custom value for that setting. A saved value alone cannot confirm its effect in the game.
+`no override` means CS2 has no custom value for that setting. A saved value alone cannot confirm its effect in the game.
 
 ## Requirements
 

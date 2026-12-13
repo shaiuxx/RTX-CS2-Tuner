@@ -1,8 +1,23 @@
-bin/
-obj/
-publish/
-dist/
+# .NET output and test results
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+[Dd]ist/
+/[Bb]uild/
+/[Tt]est/
+/[Tt]ests/
+TestResults/
+*.pdb
+*.binlog
+
+# Local editor state
 .vs/
 *.user
 *.suo
-*.pdb
+
+# Local NVIDIA profile snapshots and exports
+initial_cs2_backup.json
+initial_cs2_backup.original.json
+applied_cs2_backup.json
+*_cs2_backup.json.*.tmp
+Comparacion-CS2.txt

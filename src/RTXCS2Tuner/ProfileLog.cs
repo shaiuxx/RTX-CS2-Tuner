@@ -11,7 +11,8 @@ internal static class ProfileLog
         IReadOnlyDictionary<uint, SavedSettingEntry> before,
         IReadOnlyDictionary<uint, SavedSettingEntry> after,
         IProgress<string> log,
-        IReadOnlyDictionary<uint, SavedSettingEntry>? expected = null)
+        IReadOnlyDictionary<uint, SavedSettingEntry>? expected = null,
+        string comparisonLabel = "original → current")
     {
         var changes = new StringBuilder();
         var warnings = new StringBuilder();
@@ -42,7 +43,7 @@ internal static class ProfileLog
             }
         }
 
-        string heading = expected is null ? "CS2 overrides · backup → current" : "CS2 overrides · before → after";
+        string heading = expected is null ? $"CS2 overrides · {comparisonLabel}" : "CS2 overrides · before → after";
         log.Report(changes.Length > 0
             ? heading + Environment.NewLine + changes.ToString().TrimEnd()
             : expected is null
@@ -60,7 +61,7 @@ internal static class ProfileLog
             : new ProfileResult($"{summary} · {mismatches} unverified", false);
     }
 
-    private static string Format(SavedSettingEntry? entry) => entry switch
+    public static string Format(SavedSettingEntry? entry) => entry switch
     {
         null => "no override",
         { Dword: uint value } => $"0x{value:X8}",
