@@ -31,8 +31,6 @@ internal sealed record DetectedGpuInfo(
 
 internal static class NvApiInterop
 {
-    public const uint MinimumDriverVersion = 62140u;
-
     private const int UnicodeBytes = 4096;
     private const int BinaryMaxBytes = 4096;
     private const int SettingStructSize = 12320;
@@ -107,6 +105,9 @@ internal static class NvApiInterop
     private delegate int DrsGetSettingInternalDelegate(IntPtr session, IntPtr profile, uint settingId, IntPtr settingPtr, ref uint reserved);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate int DrsGetSettingNameDelegate(uint settingId, [Out] byte[] name);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate int DrsSetSettingInternalDelegate(IntPtr session, IntPtr profile, IntPtr settingPtr, uint x, uint y);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -137,6 +138,7 @@ internal static class NvApiInterop
     private static DrsGetProfileInfoDelegate? _getProfileInfo;
     private static DrsEnumSettingsDelegate? _enumSettings;
     private static DrsGetSettingInternalDelegate? _getSetting;
+    private static DrsGetSettingNameDelegate? _getSettingName;
     private static DrsSetSettingInternalDelegate? _setSetting;
     private static DrsDeleteProfileSettingDelegate? _deleteProfileSetting;
     private static DrsRestoreProfileDefaultSettingDelegate? _restoreProfileDefaultSetting;
@@ -191,6 +193,7 @@ internal static class NvApiInterop
             _getProfileInfo = Resolve<DrsGetProfileInfoDelegate>(0x61CD6FD6u);
             _enumSettings = Resolve<DrsEnumSettingsDelegate>(0xCFD6983Eu);
             _getSetting = Resolve<DrsGetSettingInternalDelegate>(0xEA99498Du);
+            _getSettingName = Resolve<DrsGetSettingNameDelegate>(0xD61CBE6Eu);
             _setSetting = Resolve<DrsSetSettingInternalDelegate>(0x8A2CF5F5u);
             _deleteProfileSetting = Resolve<DrsDeleteProfileSettingDelegate>(0xD20D29DFu);
             _restoreProfileDefaultSetting = Resolve<DrsRestoreProfileDefaultSettingDelegate>(0x7DD5B261u);
@@ -207,11 +210,6 @@ internal static class NvApiInterop
 
             return _initialized;
         }
-    }
-
-    public static bool IsDriverVersionSupported(uint driverVersion)
-    {
-        return driverVersion >= MinimumDriverVersion;
     }
 
     public static string FormatDriverVersion(uint driverVersion)
@@ -367,46 +365,42 @@ internal static class NvApiInterop
         });
     }
 
-    public static void ApplySeriesProfile(RtxSeries series)
+    public static string DescribeSetting(uint id)
     {
-        if (series == RtxSeries.Unsupported)
+        string label = $"0x{id:X8}";
+        var buffer = new byte[UnicodeBytes];
+        if (_getSettingName is not null && _getSettingName(id, buffer) == 0)
         {
-            throw new InvalidOperationException("Unsupported GPU series.");
+            string name = Encoding.Unicode.GetString(buffer).Split('\0', 2)[0].Trim();
+            if (name.Length > 0)
+            {
+                return $"{name} ({label})";
+            }
         }
 
-        uint driverVersion = ReadDriverVersion();
-        if (!IsDriverVersionSupported(driverVersion))
-        {
-            throw new InvalidOperationException($"NVIDIA Driver 621.40 or newer is required (detected {FormatDriverVersion(driverVersion)}).");
-        }
+        return label;
+    }
 
-        var (dwords, qwords, excludedIds) = ProfileCatalog.BuildForSeries(series);
-
+    public static void ApplySeriesProfile(IReadOnlyList<SavedSettingEntry> settings,
+        IReadOnlyList<uint> excludedIds, IProgress<string> log)
+    {
         WithSession(session =>
         {
             IntPtr profile = FindOrCreateCs2Profile(session);
 
+            log.Report($"Checking {excludedIds.Count} settings excluded from this GPU profile...");
             foreach (uint excludedId in excludedIds)
             {
                 ClearSingleOverride(session, profile, excludedId);
             }
 
-            foreach (var entry in dwords)
-            {
-                WriteDwordSetting(session, profile, entry.Id, entry.Value);
-            }
-
-            foreach (var entry in qwords)
-            {
-                WriteQwordSetting(session, profile, entry.Id, entry.Value);
-            }
-
-            SaveSession(session);
+            WriteAndSave(session, profile, settings, log);
             return 0;
         });
     }
 
-    public static void RestoreSnapshot(bool profileExistedAtFirstBoot, IReadOnlyList<SavedSettingEntry> savedSettings)
+    public static void RestoreSnapshot(bool profileExistedAtFirstBoot, IReadOnlyList<SavedSettingEntry> savedSettings,
+        IProgress<string> log)
     {
         WithSession(session =>
         {
@@ -420,6 +414,7 @@ internal static class NvApiInterop
                 profile = FindOrCreateCs2Profile(session);
             }
 
+            log.Report("Resetting the CS2 profile before restoring the backup...");
             bool isPredefined = IsProfilePredefined(session, profile);
             if (isPredefined && _restoreProfileDefault is not null)
             {
@@ -436,14 +431,26 @@ internal static class NvApiInterop
                 ClearSingleOverride(session, profile, item.Id);
             }
 
-            foreach (var entry in savedSettings)
-            {
-                WriteSavedSetting(session, profile, entry);
-            }
-
-            SaveSession(session);
+            WriteAndSave(session, profile, savedSettings, log);
             return 0;
         });
+    }
+
+    private static void WriteAndSave(IntPtr session, IntPtr profile,
+        IReadOnlyList<SavedSettingEntry> settings, IProgress<string> log)
+    {
+        for (int i = 0; i < settings.Count; i++)
+        {
+            WriteSavedSetting(session, profile, settings[i]);
+            if ((i + 1) % 20 == 0 || i + 1 == settings.Count)
+            {
+                log.Report($"Prepared {i + 1} of {settings.Count} settings.");
+            }
+        }
+
+        log.Report("Saving the NVIDIA profile...");
+        SaveSession(session);
+        log.Report("Profile saved.");
     }
 
     private static T WithSession<T>(Func<IntPtr, T> action)
@@ -612,9 +619,10 @@ internal static class NvApiInterop
         try
         {
             Marshal.WriteInt32(infoBuf, 0, unchecked((int)ProfileStructVersion));
-            if (_getProfileInfo!(session, profile, infoBuf) != 0)
+            int status = _getProfileInfo!(session, profile, infoBuf);
+            if (status != 0)
             {
-                return 0;
+                throw new InvalidOperationException($"Unable to read CS2 profile size ({status}).");
             }
 
             return unchecked((uint)Marshal.ReadInt32(infoBuf, OffsetProfileNumOfSettings));

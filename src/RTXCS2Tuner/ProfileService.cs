@@ -52,11 +52,9 @@ internal static class ProfileService
         bool createdNow = EnsureFirstBootBackup(backupPath);
         string status = gpu.Series == RtxSeries.Unsupported
             ? "Supported GeForce RTX 20 / 30 / 40 / 50 Series GPU not detected."
-            : !NvApiInterop.IsDriverVersionSupported(gpu.DriverVersion)
-                ? $"NVIDIA Driver 621.40 or newer is required (detected {gpu.FormattedDriverVersion})."
-                : createdNow
-                    ? "Initial Counter-Strike 2 profile backup saved to AppData."
-                    : "Initial Counter-Strike 2 profile backup ready in AppData.";
+            : createdNow
+                ? "Initial Counter-Strike 2 profile backup saved to AppData."
+                : "Initial Counter-Strike 2 profile backup ready in AppData.";
 
         return new StartupState(gpu, true, createdNow, backupPath, status);
     }
@@ -82,13 +80,25 @@ internal static class ProfileService
         return true;
     }
 
-    public static void TuneCounterStrike2(RtxSeries series)
+    public static ProfileResult TuneCounterStrike2(RtxSeries series, IProgress<string> log)
     {
+        if (series == RtxSeries.Unsupported)
+        {
+            throw new InvalidOperationException("Unsupported GPU series.");
+        }
+
+        log.Report("Checking the initial backup...");
         EnsureFirstBootBackup();
-        NvApiInterop.ApplySeriesProfile(series);
+        var (dwords, qwords, excludedIds) = ProfileCatalog.BuildForSeries(series);
+        var settings = dwords.Select(x => new SavedSettingEntry(x.Id, (int)DrsValueType.Dword, Dword: x.Value))
+            .Concat(qwords.Select(x => new SavedSettingEntry(x.Id, (int)DrsValueType.Qword, Qword: x.Value)))
+            .ToList();
+
+        return RunWithLog(log, settings, excludedIds,
+            () => NvApiInterop.ApplySeriesProfile(settings, excludedIds, log));
     }
 
-    public static void RestoreInitialDefaults(string? customBackupPath = null)
+    private static BackupPayload ReadBackup(string? customBackupPath = null)
     {
         string backupPath = customBackupPath ?? GetInitialBackupFilePath();
         if (!File.Exists(backupPath))
@@ -97,10 +107,60 @@ internal static class ProfileService
         }
 
         string json = File.ReadAllText(backupPath);
-        BackupPayload? payload = JsonSerializer.Deserialize<BackupPayload>(json, JsonOptions)
+        return JsonSerializer.Deserialize<BackupPayload>(json, JsonOptions)
             ?? throw new InvalidOperationException("Initial profile backup file in AppData is invalid.");
+    }
 
-        NvApiInterop.RestoreSnapshot(payload.ProfileExisted, payload.Settings);
+    public static ProfileResult CompareBackup(IProgress<string> log)
+    {
+        var backup = ReadBackup();
+        log.Report($"Initial backup · {backup.CreatedUtc.LocalDateTime:g} · Overrides: {backup.Settings.Count}");
+        var (found, settings) = NvApiInterop.ReadCurrentCs2Snapshot();
+        if (!found) throw new InvalidOperationException("Current CS2 profile was not found.");
+        log.Report($"Current CS2 profile · Overrides: {settings.Count}");
+        return ProfileLog.Compare(backup.Settings.ToDictionary(x => x.Id), settings.ToDictionary(x => x.Id), log);
+    }
+
+    public static ProfileResult RestoreInitialDefaults(IProgress<string> log, string? customBackupPath = null)
+    {
+        log.Report("Reading the initial backup...");
+        var payload = ReadBackup(customBackupPath);
+        return RunWithLog(log, payload.Settings, null,
+            () => NvApiInterop.RestoreSnapshot(payload.ProfileExisted, payload.Settings, log));
+    }
+
+    private static ProfileResult RunWithLog(IProgress<string> log, IReadOnlyList<SavedSettingEntry> settings,
+        IReadOnlyList<uint>? excludedIds, Action apply)
+    {
+        log.Report("Reading current CS2 overrides...");
+        var before = NvApiInterop.ReadCurrentCs2Snapshot().Settings.ToDictionary(x => x.Id);
+
+        // Restore replaces all overrides. Tuning preserves unrelated settings.
+        var expected = new Dictionary<uint, SavedSettingEntry>();
+        if (excludedIds is not null)
+        {
+            expected = new(before);
+            foreach (uint id in excludedIds) expected.Remove(id);
+        }
+        foreach (var entry in settings) expected[entry.Id] = entry;
+
+        apply();
+
+        log.Report("Reloading the profile to verify changes...");
+        try
+        {
+            var (found, after) = NvApiInterop.ReadCurrentCs2Snapshot();
+            if (!found && (before.Count > 0 || expected.Count > 0))
+            {
+                throw new InvalidOperationException("CS2 profile was not found after saving.");
+            }
+            return ProfileLog.Compare(before, after.ToDictionary(x => x.Id), log, expected);
+        }
+        catch (Exception ex)
+        {
+            log.Report($"Verification failed: {ex.Message}");
+            return new ProfileResult("Could not verify the saved profile. Check the activity log.", false);
+        }
     }
 
     public static string FormatSeriesLabel(RtxSeries series)

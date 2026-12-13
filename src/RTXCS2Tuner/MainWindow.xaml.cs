@@ -36,25 +36,22 @@ public partial class MainWindow : Window
             GpuNameText.Text = state.Gpu.DriverVersion > 0
                 ? $"{state.Gpu.Name}  ·  Driver {state.Gpu.FormattedDriverVersion}"
                 : state.Gpu.Name;
+            AppendLog(GpuNameText.Text);
             SeriesBadgeText.Text = ProfileService.FormatSeriesLabel(state.Gpu.Series);
 
-            bool driverSupported = NvApiInterop.IsDriverVersionSupported(state.Gpu.DriverVersion);
-            if (state.Gpu.Series == RtxSeries.Unsupported || !driverSupported)
+            bool unsupportedGpu = state.Gpu.Series == RtxSeries.Unsupported;
+            if (unsupportedGpu)
             {
                 SeriesBadge.Background = new SolidColorBrush(Color.FromRgb(42, 26, 26));
                 SeriesBadge.BorderBrush = new SolidColorBrush(Color.FromRgb(92, 46, 46));
                 SeriesBadgeText.Foreground = new SolidColorBrush(Color.FromRgb(235, 130, 130));
-                if (state.Gpu.Series != RtxSeries.Unsupported && !driverSupported)
-                {
-                    SeriesBadgeText.Text = "Driver Update Required";
-                }
             }
 
             BackupPathText.Text = state.BackupReady
-                ? $"Backup saved: %AppData%\\RTXCS2Tuner\\initial_cs2_backup.json"
+                ? "Backup: %AppData%\\RTXCS2Tuner\\initial_cs2_backup.json"
                 : "Backup unavailable";
 
-            SetStatus(state.StatusMessage, isError: state.Gpu.Series == RtxSeries.Unsupported || !driverSupported);
+            SetStatus(state.StatusMessage, isError: unsupportedGpu);
         }
         catch (Exception ex)
         {
@@ -79,22 +76,7 @@ public partial class MainWindow : Window
 
         RtxSeries series = _state.Gpu.Series;
         string seriesLabel = ProfileService.FormatSeriesLabel(series);
-        SetBusy(true, $"Applying Counter-Strike 2 profile for {seriesLabel}...");
-
-        try
-        {
-            await Task.Run(() => ProfileService.TuneCounterStrike2(series));
-            SetStatus($"Counter-Strike 2 profile tuned for {seriesLabel}.", isError: false, isSuccess: true);
-        }
-        catch (Exception ex)
-        {
-            SetStatus(ex.Message, isError: true);
-        }
-        finally
-        {
-            _isBusy = false;
-            RefreshButtons();
-        }
+        await RunOperation($"Tune CS2 · {seriesLabel}", log => ProfileService.TuneCounterStrike2(series, log));
     }
 
     private async void RestoreButton_Click(object sender, RoutedEventArgs e)
@@ -104,12 +86,24 @@ public partial class MainWindow : Window
             return;
         }
 
-        SetBusy(true, "Restoring initial Counter-Strike 2 settings from AppData backup...");
+        await RunOperation("Restore My Defaults", log => ProfileService.RestoreInitialDefaults(log));
+    }
 
+    private async void CompareButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isBusy || _state is null || !_state.BackupReady) return;
+        await RunOperation("Compare backup · read only", ProfileService.CompareBackup);
+    }
+
+    private async Task RunOperation(string title, Func<IProgress<string>, ProfileResult> operation)
+    {
+        ActivityLog.AppendText(Environment.NewLine);
+        SetBusy(true, title);
+        var log = new Progress<string>(AppendLog);
         try
         {
-            await Task.Run(() => ProfileService.RestoreInitialDefaults());
-            SetStatus("Original Counter-Strike 2 settings restored from AppData backup.", isError: false, isSuccess: true);
+            var result = await Task.Run(() => operation(log));
+            SetStatus(result.Summary, isError: !result.Verified, isSuccess: result.Verified);
         }
         catch (Exception ex)
         {
@@ -122,11 +116,33 @@ public partial class MainWindow : Window
         }
     }
 
+    private void AppendLog(string message)
+    {
+        ActivityLog.AppendText($"[{DateTime.Now:HH:mm:ss}] {message}{Environment.NewLine}");
+        ActivityLog.ScrollToEnd();
+        CopyButton.IsEnabled = true;
+        CopyButton.Content = "Copy log";
+    }
+
+    private void CopyButton_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Clipboard.SetText(ActivityLog.Text);
+            CopyButton.Content = "Copied";
+        }
+        catch (ExternalException)
+        {
+            CopyButton.Content = "Try again";
+        }
+    }
+
     private void SetBusy(bool busy, string message)
     {
         _isBusy = busy;
         TuneButton.IsEnabled = false;
         RestoreButton.IsEnabled = false;
+        CompareButton.IsEnabled = false;
         SetStatus(message, isError: false);
     }
 
@@ -134,15 +150,16 @@ public partial class MainWindow : Window
     {
         bool canTune = !_isBusy
             && _state is not null
-            && _state.Gpu.Series != RtxSeries.Unsupported
-            && NvApiInterop.IsDriverVersionSupported(_state.Gpu.DriverVersion);
+            && _state.Gpu.Series != RtxSeries.Unsupported;
         bool canRestore = !_isBusy && _state is not null && _state.BackupReady;
         TuneButton.IsEnabled = canTune;
         RestoreButton.IsEnabled = canRestore;
+        CompareButton.IsEnabled = canRestore && _state?.Gpu.IsNvidiaAvailable == true;
     }
 
     private void SetStatus(string message, bool isError, bool isSuccess = false)
     {
+        AppendLog(isError ? $"Attention · {message}" : message);
         StatusText.Text = message;
         if (isError)
         {

@@ -22,11 +22,19 @@ RTX CS2 Tuner configures Counter-Strike 2 driver-level profile settings directly
    - *Note:* You do **not** need to run the app every time you play. Only re-run **Tune CS2** after updating or reinstalling your NVIDIA GPU driver.
 5. **Revert Anytime (`Restore My Defaults`)**: With Counter-Strike 2 closed, open `RTXCS2Tuner.exe` and click **Restore My Defaults** to restore the exact Counter-Strike 2 driver settings backed up on your first launch.
 
+## Activity log
+
+**Tune CS2** and **Restore My Defaults** show progress and reload the profile after saving. The log lists changes to CS2 overrides, with the previous and saved values. A verification warning shows any difference between the requested and saved values.
+
+**Compare backup** shows differences between the initial backup and the current profile without writing settings. This includes changes made outside the app. **Copy log** copies the current session to the clipboard. The log clears when the app closes.
+
+NVIDIA provides names for some settings. Others appear by hexadecimal ID only. `no override` means CS2 has no custom value for that setting. A saved value alone cannot confirm its effect in the game.
+
 ## Requirements
 
 - Windows 10 or Windows 11 (64-bit)
 - NVIDIA GeForce RTX 20, 30, 40, or 50 Series GPU
-- NVIDIA Driver 621.40 or newer
+- NVIDIA driver with profile support through NVAPI. The app does not enforce a minimum version. Older drivers such as 617.xx may reject some undocumented settings.
 - Administrator privileges
 
 ## Building from Source
