@@ -1,0 +1,1988 @@
+[
+  {
+    "IdHex": "0x0034BA23",
+    "Id": 3455523,
+    "Name": "RTX 50 Pipeline Feature Flag 2",
+    "Tier": "RTX 50 Only",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On [APPLIED]"
+    ],
+    "Description": "Controls RTX 50 Series graphics pipeline feature flag 2.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0052ACAB",
+    "Id": 5418155,
+    "Name": "Tiled Caching - RTX 50 Series Batch & Flush Watermarks",
+    "Tier": "RTX 50 Only",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x04040101",
+    "StockDefault": "0x08080202",
+    "Options": [
+      "0x04040101: 4 / 4 / 1 / 1 [APPLIED]",
+      "0x08080202: 8 / 8 / 2 / 2",
+      "0x10100404: 16 / 16 / 4 / 4"
+    ],
+    "Description": "Sets packed 4-byte L2 tiled-caching batch and flush thresholds exclusively on RTX 50 Series GPUs.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00ABAE7E",
+    "Id": 11251326,
+    "Name": "RTX 50 Pipeline Feature Flag 1",
+    "Tier": "RTX 50 Only",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On [APPLIED]"
+    ],
+    "Description": "Controls RTX 50 Series graphics pipeline feature flag 1.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00212301",
+    "Id": 2171649,
+    "Name": "Tiled Caching - RTX 40 Series Batch & Flush Watermarks",
+    "Tier": "RTX 40 Only",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x04040101",
+    "StockDefault": "0x08080202",
+    "Options": [
+      "0x04040101: 4 / 4 / 1 / 1 [APPLIED]",
+      "0x08080202: 8 / 8 / 2 / 2",
+      "0x10100404: 16 / 16 / 4 / 4"
+    ],
+    "Description": "Sets packed 4-byte L2 tiled-caching batch and flush thresholds exclusively on RTX 40 Series GPUs.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0019104B",
+    "Id": 1642571,
+    "Name": "Tiled Caching - RTX 30 Series Batch & Flush Watermarks",
+    "Tier": "RTX 30 Only",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x04040101",
+    "StockDefault": "0x08080202",
+    "Options": [
+      "0x04040101: 4 / 4 / 1 / 1 [APPLIED]",
+      "0x08080202: 8 / 8 / 2 / 2",
+      "0x10100404: 16 / 16 / 4 / 4"
+    ],
+    "Description": "Sets packed 4-byte L2 tiled-caching batch and flush thresholds exclusively on RTX 30 Series GPUs.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00523DE2",
+    "Id": 5389794,
+    "Name": "Tiled Caching - RTX 20 Series Batch & Flush Watermarks",
+    "Tier": "RTX 20 Only",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x04040101",
+    "StockDefault": "0x08080202",
+    "Options": [
+      "0x04040101: 4 / 4 / 1 / 1 [APPLIED]",
+      "0x08080202: 8 / 8 / 2 / 2",
+      "0x10100404: 16 / 16 / 4 / 4"
+    ],
+    "Description": "Sets packed 4-byte L2 tiled-caching batch and flush thresholds exclusively on RTX 20 Series GPUs.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00FC7620",
+    "Id": 16545312,
+    "Name": "4 KB Shader Constant-Buffer Specialization",
+    "Tier": "RTX 40 & 50",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On [APPLIED]"
+    ],
+    "Description": "Enables shader compiler specialization of constant buffers up to 4 KB into inline shader instructions.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0xB0D384C0",
+    "Id": 2966652096,
+    "Name": "Smooth Motion - Driver Frame Generation",
+    "Tier": "RTX 40 & 50",
+    "Group": "V-Sync & Display Presentation",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls driver-level Smooth Motion frame generation.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x000BC863",
+    "Id": 772195,
+    "Name": "Resizable BAR - Windows Build Gate",
+    "Tier": "RTX 30 / 40 / 50",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Allow All Supported Windows 10 & 11 Builds [APPLIED]",
+      "0x00000001: Require Windows 11 Build 26100+"
+    ],
+    "Description": "Controls the operating system build requirement for Resizable BAR.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x000F00BA",
+    "Id": 983226,
+    "Name": "Resizable BAR - State",
+    "Tier": "RTX 30 / 40 / 50",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000002",
+    "Options": [
+      "0x00000000: Disabled",
+      "0x00000001: Enabled [APPLIED]",
+      "0x00000002: Auto"
+    ],
+    "Description": "Controls per-profile Resizable BAR direct CPU-to-VRAM access.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x000F00BB",
+    "Id": 983227,
+    "Name": "Resizable BAR - Allocation Ruleset",
+    "Tier": "RTX 30 / 40 / 50",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Default",
+      "0x00000001: Standard rBAR Profile [APPLIED]"
+    ],
+    "Description": "Selects the Resizable BAR memory placement profile when Resizable BAR is active.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x000F00FF",
+    "Id": 983295,
+    "Name": "Resizable BAR - Maximum VRAM Window Size",
+    "Tier": "RTX 30 / 40 / 50",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x0000000040000000 // 1 GB",
+    "StockDefault": "0x40000000",
+    "Options": [
+      "0x00000000: Auto",
+      "0x20000000: 512 MB",
+      "0x40000000: 1 GB [APPLIED]",
+      "0x60000000: 1.5 GB",
+      "0x80000000: 2 GB"
+    ],
+    "Description": "Sets the maximum 64-bit VRAM byte aperture exposed for direct CPU Resizable BAR allocations.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0005F511",
+    "Id": 390417,
+    "Name": "DirectX 11 Multithreaded Driver",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x37605835",
+    "Options": [
+      "0x37605835: Auto",
+      "0x00000001: Force On [APPLIED]",
+      "0x42563729: Force On - Legacy Constant",
+      "0x46525A44: Force On - Internal Preset",
+      "0x53850673: Force Off"
+    ],
+    "Description": "Controls DirectX 11 background driver worker-thread command translation.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0005F512",
+    "Id": 390418,
+    "Name": "DirectX 11 Frame Present Mode",
+    "Tier": "All RTX Series",
+    "Group": "V-Sync & Display Presentation",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x53855200",
+    "StockDefault": "0x96184013",
+    "Options": [
+      "0x96184013: Auto Async Present",
+      "0x53855200: Synchronous Present Always [APPLIED]",
+      "0x89624578: Sync Flip / Async Windowed Blit",
+      "0x89344578: Force Async Present Always",
+      "0x54231123: Internal Override"
+    ],
+    "Description": "Controls whether DirectX 11 frame presentation executes synchronously or asynchronously.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0005F543",
+    "Id": 390467,
+    "Name": "Ultra Low Latency - Control Panel State",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000002",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On",
+      "0x00000002: Ultra [APPLIED]"
+    ],
+    "Description": "Stores the Low Latency Mode selection displayed by NVIDIA Control Panel and NVIDIA App.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0007FBB6",
+    "Id": 523190,
+    "Name": "Large Virtual Address Space",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Auto",
+      "0x00000001: Enabled on All GPUs [APPLIED]",
+      "0x00000002: Quadro / RTX Pro Only",
+      "0x00000003: Quadro & Tesla Only"
+    ],
+    "Description": "Controls large GPU virtual address space allocation support.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0012FA6F",
+    "Id": 1243759,
+    "Name": "GPU Command Queue System Memory Heap",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Host Heap",
+      "0x00000001: Cached Heap [APPLIED]"
+    ],
+    "Description": "Selects the system-memory heap type used for GPU pushbuffer command queues.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0013FEC2",
+    "Id": 1310402,
+    "Name": "Dynamic Staging Buffer Cache Size",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00020000",
+    "Options": [
+      "0x00000000: 0 Bytes [APPLIED]",
+      "0x00020000: 128 KB",
+      "0x00040000: 256 KB",
+      "0x00080000: 512 KB",
+      "0x00100000: 1 MB",
+      "0x00400000: 4 MB"
+    ],
+    "Description": "Sets the DirectX staging-buffer cache size in bytes.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00198FFF",
+    "Id": 1675263,
+    "Name": "Shader Disk Cache - State",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On [APPLIED]"
+    ],
+    "Description": "Controls saving compiled shaders to the local disk cache.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0019BB68",
+    "Id": 1686376,
+    "Name": "Texture Filtering - Negative LOD Bias",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Allow",
+      "0x00000001: Clamp [APPLIED]"
+    ],
+    "Description": "Controls whether negative mipmap LOD bias values are allowed or clamped to zero.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x001ABC0F",
+    "Id": 1752079,
+    "Name": "Shader Heap Reserved Virtual Address Space",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x80000000",
+    "StockDefault": "0x10000000",
+    "Options": [
+      "0x10000000: 256 MB",
+      "0x20000000: 512 MB",
+      "0x40000000: 1 GB",
+      "0x80000000: 2 GB [APPLIED]"
+    ],
+    "Description": "Sets the pre-reserved GPU virtual address space size for the driver shader heap.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0021F8D9",
+    "Id": 2226393,
+    "Name": "Shader Compiler - RelaxConvBlockDef",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On [APPLIED]"
+    ],
+    "Description": "Controls shader compiler RelaxConvBlockDef optimization pass on RTX 20 Series and newer GPUs.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x002ECAF2",
+    "Id": 3066610,
+    "Name": "Texture Filtering - Trilinear Optimization",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: On [APPLIED]",
+      "0x00000001: Off"
+    ],
+    "Description": "Controls automatic trilinear-to-bilinear texture filtering optimization.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0045AB1F",
+    "Id": 4565791,
+    "Name": "Fast Sync & Collapsed Frame-Flip Flags",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000008",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Default",
+      "0x00000001: Allow Fast Sync",
+      "0x00000002: Temporal Blending",
+      "0x00000004: Dynamic FPS Cap",
+      "0x00000008: Display Collapse-Flip [APPLIED]"
+    ],
+    "Description": "Controls Fast Sync and hardware collapsed frame-flip presentation flags.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00524621",
+    "Id": 5391905,
+    "Name": "Subchannel Switch GPU Cache Flush Mask",
+    "Tier": "All RTX Series",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0xC000001F",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Flush All Caches on Switch",
+      "0x0000000C: Skip 3D Entry Flushes Only",
+      "0x0000001F: Skip Shader, Sampler & Texture Flushes",
+      "0x3000001F: Skip Shader Flushes Only",
+      "0xF000001F: Skip Shader, Raster & ROP Flushes",
+      "0xC000001F: Skip All Shader, Sampler, Texture, Raster & ROP Flushes [APPLIED]"
+    ],
+    "Description": "Controls which GPU caches are flushed or preserved when switching between 3D, Compute, and Copy subchannels.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x005F5A32",
+    "Id": 6249010,
+    "Name": "DirectX 11 Non-Blocking Queries & Stats Mode",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000003",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: Non-Blocking Queries Only [APPLIED]",
+      "0x00000003: Non-Blocking Queries + 50-Frame Stats Check",
+      "0x54231123: Internal Override"
+    ],
+    "Description": "Controls DirectX 11 non-blocking query handling and periodic frame-statistics polling.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x005F5A33",
+    "Id": 6249011,
+    "Name": "DirectX 11 GPU Query Flush Threshold - Stage 1",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x0000000A",
+    "Options": [
+      "0x00000000: 0 Polls [APPLIED]",
+      "0x00000001: 1 Poll",
+      "0x00000004: 4 Polls",
+      "0x0000000A: 10 Polls",
+      "0x00010000: 65536 Polls",
+      "0xFFFFFFFF: Unlimited"
+    ],
+    "Description": "Sets how many empty DirectX 11 query polls occur before flushing queued worker commands.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x005F5A34",
+    "Id": 6249012,
+    "Name": "DirectX 11 GPU Query Thread-Sleep Threshold - Stage 2",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0xFFFFFFFF",
+    "StockDefault": "0x000003E8",
+    "Options": [
+      "0x00000001: 1 Poll",
+      "0x000003E8: 1000 Polls",
+      "0x00010000: 65536 Polls",
+      "0xFFFFFFFF: Never Sleep [APPLIED]"
+    ],
+    "Description": "Sets how many DirectX 11 query polls occur before the driver yields the thread to an OS sleep timer.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00638E8F",
+    "Id": 6524559,
+    "Name": "Texture Filtering - LOD Bias Auto-Adjust",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls automatic negative LOD bias adjustment under sparse-grid supersampling.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0064B541",
+    "Id": 6600001,
+    "Name": "Preferred Refresh Rate",
+    "Tier": "All RTX Series",
+    "Group": "V-Sync & Display Presentation",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Application Controlled",
+      "0x00000001: Highest Available [APPLIED]"
+    ],
+    "Description": "Selects whether fullscreen display modes request the highest supported monitor refresh rate.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x006B76AF",
+    "Id": 7042735,
+    "Name": "Color Buffer Compression Heuristics",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000002",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Default",
+      "0x00000001: Mode 1",
+      "0x00000002: Mode 2 [APPLIED]",
+      "0x00000004: Mode 4"
+    ],
+    "Description": "Selects the hardware Color Buffer Compression heuristic mode for render targets.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x006EA977",
+    "Id": 7252343,
+    "Name": "DirectX 11 Multithreaded Command Chunk Size",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00040000",
+    "StockDefault": "0x00200000",
+    "Options": [
+      "0x00040000: 256 KB Pool / 4 KB Chunks [APPLIED]",
+      "0x00080000: 512 KB Pool / 8 KB Chunks",
+      "0x00100000: 1 MB Pool / 16 KB Chunks",
+      "0x00200000: 2 MB Pool / 32 KB Chunks",
+      "0x00400000: 4 MB Pool / 64 KB Chunks",
+      "0x00800000: 8 MB Pool / 128 KB Chunks"
+    ],
+    "Description": "Sets the memory pool and command-chunk batch size for the DirectX 11 worker thread.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x007BA09E",
+    "Id": 8102046,
+    "Name": "Low Latency Mode - Max Pre-Rendered Frames",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Application Controlled",
+      "0x00000001: 1 Frame [APPLIED]",
+      "0x00000002: 2 Frames",
+      "0x00000003: 3 Frames",
+      "0x00000004: 4 Frames",
+      "0x00000005: 5 Frames",
+      "0x00000006: 6 Frames",
+      "0x00000007: 7 Frames",
+      "0x00000008: 8 Frames"
+    ],
+    "Description": "Sets the maximum number of frames queued ahead of GPU execution.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0085F725",
+    "Id": 8779557,
+    "Name": "Color Buffer Compression - State",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x25558997",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Auto",
+      "0x25558997: Force Enabled [APPLIED]",
+      "0x99388100: Disabled"
+    ],
+    "Description": "Controls lossless hardware Color Buffer Compression in VRAM.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0085F726",
+    "Id": 8779558,
+    "Name": "Buffer Compression - Mode",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x25558997",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Auto",
+      "0x25558997: Enabled [APPLIED]",
+      "0x25678997: Force All Buffers",
+      "0x99388100: Disabled"
+    ],
+    "Description": "Controls lossless hardware memory compression on general GPU buffers.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x0092D8B9",
+    "Id": 9623737,
+    "Name": "GPU Pixel Shader Constant Folding",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000005",
+    "StockDefault": "0x00000005",
+    "Options": [
+      "0x00000000: Disabled",
+      "0x00000002: Mode 2",
+      "0x00000005: Mode 5 [APPLIED]",
+      "0x00000007: Mode 7"
+    ],
+    "Description": "Controls GPU-assisted pixel shader constant folding bitflags.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00A4F311",
+    "Id": 10810129,
+    "Name": "Pixel Shader Constant Folding",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x79292610",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Auto",
+      "0x79292610: Force Enabled [APPLIED]",
+      "0xA2B53761: Force Disabled"
+    ],
+    "Description": "Controls compile-time constant folding in pixel shaders.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00A879CF",
+    "Id": 11041231,
+    "Name": "Vertical Sync",
+    "Tier": "All RTX Series",
+    "Group": "V-Sync & Display Presentation",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x08416747",
+    "StockDefault": "0x60925292",
+    "Options": [
+      "0x60925292: Application Controlled",
+      "0x08416747: Force Off [APPLIED]",
+      "0x47814940: Force On",
+      "0x18888888: Fast Sync",
+      "0x99941284: Adaptive",
+      "0x246AD832: Adaptive Half Refresh Rate",
+      "0x41684323: 1/2 Refresh Rate",
+      "0x55832018: 1/3 Refresh Rate",
+      "0x19412824: 1/4 Refresh Rate"
+    ],
+    "Description": "Controls vertical synchronization between frame presentation and display refresh cycles.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00C63A79",
+    "Id": 12991097,
+    "Name": "Max Pending Command Buffers",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: 1 Buffer [APPLIED]",
+      "0x00000002: 2 Buffers"
+    ],
+    "Description": "Sets the maximum number of pending command buffers queued prior to GPU submission.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00C96F61",
+    "Id": 13201249,
+    "Name": "DirectX Async Driver Metering Flags",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000017",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000007: Lower Metering Bits",
+      "0x0000000F: Query & Multi-GPU Bits",
+      "0x00000010: Present Metering Bit",
+      "0x00000017: All Default Bits"
+    ],
+    "Description": "Controls internal asynchronous command-submission and present metering bitflags.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00C9983C",
+    "Id": 13211708,
+    "Name": "Driver Worker Thread Pool Cap - Enable",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On [APPLIED]",
+      "0x79292610: Force On"
+    ],
+    "Description": "Enables enforcing the worker thread count limit configured in 0x00C9983D.",
+    "MinDriver": "621.24+",
+    "MinDriverVersion": 62124
+  },
+  {
+    "IdHex": "0x00C9983D",
+    "Id": 13211709,
+    "Name": "Driver Worker Thread Pool - Max Thread Count",
+    "Tier": "All RTX Series",
+    "Group": "DX11 Threading & Command Queue",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000004",
+    "Options": [
+      "0x00000001: 1 Thread [APPLIED]",
+      "0x00000002: 2 Threads",
+      "0x00000004: 4 Threads",
+      "0x00000006: 6 Threads",
+      "0x00000008: 8 Threads",
+      "0x0000000C: 12 Threads",
+      "0x00000010: 16 Threads",
+      "0x00000020: 32 Threads",
+      "0x00000040: 64 Threads"
+    ],
+    "Description": "Sets the maximum number of persistent background worker threads spawned by the DirectX driver.",
+    "MinDriver": "621.24+",
+    "MinDriverVersion": 62124
+  },
+  {
+    "IdHex": "0x00CE2691",
+    "Id": 13510289,
+    "Name": "Texture Filtering - Quality",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000014",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0xFFFFFFF6: High Quality",
+      "0x00000000: Quality",
+      "0x0000000A: Performance",
+      "0x00000014: High Performance [APPLIED]"
+    ],
+    "Description": "Sets the driver texture filtering precision and optimization level.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00D04375",
+    "Id": 13648757,
+    "Name": "Shader Compiler Optimization Level",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000005",
+    "StockDefault": "0x00000004",
+    "Options": [
+      "0x00000001: Level 1 - Unoptimized",
+      "0x00000002: Level 2 - Light",
+      "0x00000003: Level 3 - Standard",
+      "0x00000004: Level 4 - High",
+      "0x00000005: Level 5 - Maximum [APPLIED]"
+    ],
+    "Description": "Sets the shader compiler optimization pass level.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00DB3853",
+    "Id": 14366803,
+    "Name": "System Memory Cached Copy Behavior",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000003",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Mode 0",
+      "0x00000001: Mode 1",
+      "0x00000002: Mode 2",
+      "0x00000003: Mode 3 [APPLIED]"
+    ],
+    "Description": "Selects the system-memory cached buffer copy mode for CPU-accessible DirectX resources.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00DB3858",
+    "Id": 14366808,
+    "Name": "Fast CPU-to-GPU Upload Ring Limit",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "Auto-Scaled by Bus\n<= 128-bit: 0x00040000\n192-bit: 0x00080000\n256-bit: 0x00100000\n>= 320-bit: 0x00200000",
+    "StockDefault": "0x00040000",
+    "Options": [
+      "0x00000001: 1 Byte",
+      "0x00040000: 256 KB - Auto <= 128-bit Bus",
+      "0x00080000: 512 KB - Auto 192-bit Bus",
+      "0x00100000: 1 MB - Auto 256-bit Bus",
+      "0x00200000: 2 MB - Auto 320-bit to 512-bit Bus"
+    ],
+    "Description": "Sets the maximum subresource update size in bytes sent over the 64-slot inline CPU-to-GPU upload ring, scaled automatically by detected GPU memory bus width.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00E73211",
+    "Id": 15151633,
+    "Name": "Texture Filtering - Anisotropic Sample Optimization",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On [APPLIED]"
+    ],
+    "Description": "Controls anisotropic texture sample reduction on low-angle surfaces.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00EA83C5",
+    "Id": 15369157,
+    "Name": "DirectX Render Target VRAM Residency Priority",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x83B7BC1A",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off",
+      "0x187F7082: High Priority",
+      "0x83B7BC1A: Maximum Priority [APPLIED]",
+      "0xFC17F610: Maximum Priority Mixed-Bus"
+    ],
+    "Description": "Sets VRAM residency priority assigned to DirectX render targets and depth buffers.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00EFFEDF",
+    "Id": 15728351,
+    "Name": "DirectX 11 Present & Multithreading Startup Flags",
+    "Tier": "All RTX Series",
+    "Group": "V-Sync & Display Presentation",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000003",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Mode 0",
+      "0x00000001: Bit 0 Only",
+      "0x00000002: Bit 1 Only",
+      "0x00000003: Bits 0 & 1 Enabled [APPLIED]"
+    ],
+    "Description": "Sets the 2-bit DirectX 11 presentation and multithreading initialization flags.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x00FCACB0",
+    "Id": 16559280,
+    "Name": "Pipelined Synchronous Copy Engine Transfers",
+    "Tier": "All RTX Series",
+    "Group": "VRAM, Resizable BAR & Transfers",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Disabled",
+      "0x00000001: Enabled [APPLIED]"
+    ],
+    "Description": "Controls back-to-back pipelining on synchronous GPU copy-engine transfers.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10085BCF",
+    "Id": 268983247,
+    "Name": "Reflex Sleep - Extra Window Padding",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x0000012C",
+    "Options": [
+      "0x00000000: 0 us [APPLIED]",
+      "0x00000032: 50 us",
+      "0x00000064: 100 us",
+      "0x00000096: 150 us",
+      "0x000000C8: 200 us",
+      "0x0000012C: 300 us",
+      "0x0800012C: 300 us + Flag 27",
+      "0x1000012C: 300 us + Flag 28",
+      "0x1800012C: 300 us + Flags 27 & 28"
+    ],
+    "Description": "Sets the microsecond padding added to the Reflex minimum frame window calculation.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x101E61A9",
+    "Id": 270426537,
+    "Name": "Anisotropic Filtering - Level",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Point",
+      "0x00000001: Linear / Off [APPLIED]",
+      "0x00000002: 2x",
+      "0x00000004: 4x",
+      "0x00000008: 8x",
+      "0x0000000C: 12x",
+      "0x00000010: 16x"
+    ],
+    "Description": "Sets the anisotropic texture filtering multiplier when user-defined mode is active.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10255BA6",
+    "Id": 270883750,
+    "Name": "Reflex Pacing Algorithm & Sensitivity",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x07000002",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Mode 0 / Param 0",
+      "0x00000001: Mode 1 / Param 0",
+      "0x00000002: Mode 2 / Param 0",
+      "0x07000002: Mode 2 / Param 7 [APPLIED]",
+      "0x0E000002: Mode 2 / Param 14",
+      "0x1C000002: Mode 2 / Param 28",
+      "0x0E000001: Mode 1 / Param 14",
+      "0x0B000003: Mode 3 / Param 11",
+      "0x18000005: Mode 5 / Param 24"
+    ],
+    "Description": "Selects the Reflex pacing algorithm mode in bits 0-15 and sensitivity parameter in bits 16-31.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10299831",
+    "Id": 271161393,
+    "Name": "Reflex Primary Spike Headroom %",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000064",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: 0%",
+      "0x0000000A: 10%",
+      "0x00000064: 100% [APPLIED]"
+    ],
+    "Description": "Sets the primary frame-interval headroom percentage before Reflex escalates sleep.",
+    "MinDriver": "621+",
+    "MinDriverVersion": 62101
+  },
+  {
+    "IdHex": "0x1033E151",
+    "Id": 271835473,
+    "Name": "Reflex Estimator Mode & Weight Preset",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Mode 0 [APPLIED]",
+      "0x00000001: Mode 1",
+      "0x00000002: Mode 2",
+      "0x00000003: Mode 3"
+    ],
+    "Description": "Selects the Reflex frame-time estimator mode and weight configuration.",
+    "MinDriver": "621+",
+    "MinDriverVersion": 62101
+  },
+  {
+    "IdHex": "0x1033E152",
+    "Id": 271835474,
+    "Name": "Reflex Post-Spike Extra Sleep Penalty",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x10000000",
+    "Options": [
+      "0x00000000: Disabled [APPLIED]",
+      "0x10010101: 1-Frame Hold / +100 us",
+      "0x10000000: 15-Frame Hold / +700 to +1700 us"
+    ],
+    "Description": "Controls the post-spike extra CPU sleep penalty duration and microsecond offset.",
+    "MinDriver": "621+",
+    "MinDriverVersion": 62101
+  },
+  {
+    "IdHex": "0x1033E153",
+    "Id": 271835475,
+    "Name": "Reflex Secondary Spike Headroom %",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000064",
+    "StockDefault": "0x0000000A",
+    "Options": [
+      "0x00000000: 0%",
+      "0x0000000A: 10%",
+      "0x00000014: 20%",
+      "0x00000064: 100% [APPLIED]"
+    ],
+    "Description": "Sets the secondary frame-interval headroom percentage before Reflex escalates its sleep multiplier.",
+    "MinDriver": "621+",
+    "MinDriverVersion": 62101
+  },
+  {
+    "IdHex": "0x1034CB89",
+    "Id": 271895433,
+    "Name": "Antialiasing - FXAA Allowed",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Disallowed [APPLIED]",
+      "0x00000001: Allowed",
+      "0x54231123: Internal Override"
+    ],
+    "Description": "Controls whether driver-level FXAA post-processing is allowed for the profile.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x1035DB89",
+    "Id": 271965065,
+    "Name": "NVIDIA Freestyle Game Filters - State",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Disallowed [APPLIED]",
+      "0x00000001: Allowed"
+    ],
+    "Description": "Controls whether NVIDIA Freestyle post-processing filters can attach to the game.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x103BCCB5",
+    "Id": 272354485,
+    "Name": "Prevent Anisotropic Filtering",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls whether anisotropic filtering is blocked for the profile.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10444444",
+    "Id": 272909380,
+    "Name": "NVIDIA Image Scaling - Mode",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls driver-level NVIDIA Image Scaling spatial upscaling.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x104554B6",
+    "Id": 272979126,
+    "Name": "Application Profile Notification Timeout",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Disabled [APPLIED]",
+      "0x00000009: 9 Seconds",
+      "0x0000000F: 15 Seconds",
+      "0x0000001E: 30 Seconds",
+      "0x0000003C: 1 Minute",
+      "0x00000078: 2 Minutes"
+    ],
+    "Description": "Sets the display duration for driver profile notification overlays.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x104B6CA4",
+    "Id": 273378468,
+    "Name": "Tiled Caching - L2 Cache Budget %",
+    "Tier": "All RTX Series",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x3F800000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Default",
+      "0x3727C5AC: 0.001%",
+      "0x38D1B717: 0.01%",
+      "0x3A83126F: 0.1%",
+      "0x3C23D70A: 1%",
+      "0x3D4CCCCD: 5%",
+      "0x3DCCCCCD: 10%",
+      "0x3E4CCCCD: 20%",
+      "0x3E99999A: 30%",
+      "0x3ECCCCCD: 40%",
+      "0x3F000000: 50%",
+      "0x3F19999A: 60%",
+      "0x3F333333: 70%",
+      "0x3F4CCCCD: 80%",
+      "0x3F666666: 90%",
+      "0x3F800000: 100% [APPLIED]"
+    ],
+    "Description": "Sets the IEEE-754 float fraction of GPU L2 cache allocated for automatic tile sizing.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x104E4C57",
+    "Id": 273566807,
+    "Name": "Reflex Sleep - Secondary Scale Factor",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000010",
+    "StockDefault": "0x00000030",
+    "Options": [
+      "0x00000000: 0",
+      "0x00000010: 16 [APPLIED]",
+      "0x00000018: 24",
+      "0x00000024: 36",
+      "0x00000030: 48",
+      "0x00000060: 96"
+    ],
+    "Description": "Sets the secondary scaling factor used by the Reflex sleep controller.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x1057EB71",
+    "Id": 274197361,
+    "Name": "Power Management Mode",
+    "Tier": "All RTX Series",
+    "Group": "GPU Power, Clocks & Boost",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000005",
+    "Options": [
+      "0x00000000: Adaptive",
+      "0x00000001: Prefer Maximum Performance [APPLIED]",
+      "0x00000002: Driver Controlled",
+      "0x00000003: Prefer Consistent Performance",
+      "0x00000005: Normal"
+    ],
+    "Description": "Sets the GPU clock and power-state management policy while the game is running.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x105D1715",
+    "Id": 274536213,
+    "Name": "Reflex Sleep - Minimum Sleep Floor in Microseconds",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000BB8",
+    "Options": [
+      "0x00000000: 0 us [APPLIED]",
+      "0x0000012C: 300 us",
+      "0x000001F4: 500 us",
+      "0x000003E8: 1000 us",
+      "0x000005DC: 1500 us",
+      "0x000007D0: 2000 us",
+      "0x00000BB8: 3000 us"
+    ],
+    "Description": "Sets the minimum adaptive CPU sleep floor in microseconds.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x105D1716",
+    "Id": 274536214,
+    "Name": "Reflex Sleep - Minimum Sleep Floor % of Frame Time",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000023",
+    "Options": [
+      "0x00000000: 0% [APPLIED]",
+      "0x0000000A: 10%",
+      "0x0000000F: 15%",
+      "0x00000014: 20%",
+      "0x00000019: 25%",
+      "0x00000023: 35%",
+      "0x00000032: 50%"
+    ],
+    "Description": "Sets the minimum adaptive CPU sleep floor as a percentage of current frame time.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x105E2A1D",
+    "Id": 274606621,
+    "Name": "NVIDIA Freestyle & Ansel Filter Shim",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Disabled [APPLIED]",
+      "0x00000001: Mode 1",
+      "0x00000004: Mode 4"
+    ],
+    "Description": "Controls whether the Freestyle and Ansel filter shim loads at application startup.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x1075D972",
+    "Id": 276158834,
+    "Name": "NVIDIA Ansel Photo Mode - State",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls whether NVIDIA Ansel photo mode is enabled for the profile.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10795518",
+    "Id": 276387096,
+    "Name": "Reflex Extra Safety Cushion %",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: 0% [APPLIED]",
+      "0x0000000A: 10%",
+      "0x0000000F: 15%",
+      "0x00000014: 20%",
+      "0x0000001E: 30%",
+      "0x00000028: 40%",
+      "0x00000032: 50%",
+      "0x0000003C: 60%",
+      "0x0000005A: 90%",
+      "0x00000064: 100%"
+    ],
+    "Description": "Sets the extra safety percentage cushion added to Reflex sleep timing.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x107D639D",
+    "Id": 276652957,
+    "Name": "Antialiasing - Gamma Correction",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000002",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000002: On"
+    ],
+    "Description": "Controls linear gamma correction when multisample antialiasing is active.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10834F05",
+    "Id": 277040901,
+    "Name": "Frame Rate Monitor & Kernel Polling",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00600364",
+    "Options": [
+      "0x00000000: Disabled [APPLIED]",
+      "0x00000024: Unsmoothed Monitor",
+      "0x00600364: Max Performance Default",
+      "0x00E8F364: Normal Power Default"
+    ],
+    "Description": "Controls background driver frame-rate monitoring and kernel status polling.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10834F06",
+    "Id": 277040902,
+    "Name": "Reflex Sleep Controller Mode",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Modern Reflex Controller [APPLIED]",
+      "0x00000001: Force Legacy Limiter v2 On",
+      "0x00000002: Force Legacy Limiter v2 Off",
+      "0x00000004: Disable Phase Adjustment",
+      "0x00000006: Legacy v2 Off + No Phase Adjustment",
+      "0x00000008: Ignore Multi-Device Refcounting"
+    ],
+    "Description": "Selects between the modern Reflex sleep controller and legacy Frame Rate Limiter v2 flags.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10834FEE",
+    "Id": 277041134,
+    "Name": "NVIDIA Reflex & Limiter Master Control",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0xF0A02000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Auto",
+      "0xB0002000: Legacy Low-Latency Mask",
+      "0xF0802000: Uncapped Low-Latency Mask",
+      "0xF0A02000: Uncapped Low-Latency + Lock-Poll Bypass [APPLIED]"
+    ],
+    "Description": "Configures the master control bitmask for the NVIDIA Reflex sleep and frame-pacing engine.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10834FFE",
+    "Id": 277041150,
+    "Name": "Laptop Dynamic Boost Shared-Memory Polling",
+    "Tier": "All RTX Series",
+    "Group": "GPU Power, Clocks & Boost",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x000007D0",
+    "Options": [
+      "0x00000000: Disabled [APPLIED]",
+      "0x00000001: Enabled",
+      "0x000007D0: Default Interval"
+    ],
+    "Description": "Controls background shared-memory polling for laptop Dynamic Boost.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10835000",
+    "Id": 277041152,
+    "Name": "Frame Rate Limiter - Low Latency Timing",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off",
+      "0x00000001: On [APPLIED]"
+    ],
+    "Description": "Controls low-latency sleep timing for the driver frame-rate limiter.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10835018",
+    "Id": 277041176,
+    "Name": "Dynamic Idle FPS Saver",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Disabled [APPLIED]",
+      "0x00000001: Enabled"
+    ],
+    "Description": "Controls automatic idle frame-rate throttling during static frames.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10882C19",
+    "Id": 277359641,
+    "Name": "Tiled Caching - Hardware Mode & Fast-Gate Flags",
+    "Tier": "All RTX Series",
+    "Group": "RTX Architecture & Tiled Cache",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00100000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Default",
+      "0x00000080: Disable Sub-Feature 1",
+      "0x00000200: Disable Sub-Feature 0",
+      "0x00000400: Disable Sub-Feature 2",
+      "0x00100000: Force Fast-Gate Bit 20 [APPLIED]"
+    ],
+    "Description": "Controls Tiled Caching hardware sub-feature and fast-gate bitflags.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x108BB786",
+    "Id": 277591942,
+    "Name": "Reflex Sleep - Secondary Error Damping Divisor",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000005",
+    "StockDefault": "0x00000014",
+    "Options": [
+      "0x00000005: 5 [APPLIED]",
+      "0x00000008: 8",
+      "0x0000000A: 10",
+      "0x0000000C: 12",
+      "0x00000014: 20",
+      "0x00000028: 40"
+    ],
+    "Description": "Sets the secondary error damping divisor in the Reflex sleep controller.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x108BB787",
+    "Id": 277591943,
+    "Name": "Reflex Sleep - Fast Slack Reaction Divisor",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000002",
+    "StockDefault": "0x0000000A",
+    "Options": [
+      "0x00000002: 2 [APPLIED]",
+      "0x00000003: 3",
+      "0x00000005: 5",
+      "0x00000008: 8",
+      "0x0000000A: 10",
+      "0x00000014: 20"
+    ],
+    "Description": "Sets the immediate frame-slack reaction divisor in the Reflex sleep controller.",
+    "MinDriver": "621+",
+    "MinDriverVersion": 62101
+  },
+  {
+    "IdHex": "0x108BB791",
+    "Id": 277591953,
+    "Name": "Reflex Engine - Frame Smoothing Threshold",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000041",
+    "Options": [
+      "0x00000000: 0 [APPLIED]",
+      "0x00000019: 25",
+      "0x00000020: 32",
+      "0x0000002D: 45",
+      "0x00000041: 65",
+      "0x00000064: 100"
+    ],
+    "Description": "Sets the frame-time smoothing threshold inside the Reflex latency engine.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x108BB792",
+    "Id": 277591954,
+    "Name": "Reflex Frame History Memory Length",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x0000000A",
+    "StockDefault": "0x00000032",
+    "Options": [
+      "0x0000000A: 10 Frames [APPLIED]",
+      "0x00000014: 20 Frames",
+      "0x00000019: 25 Frames",
+      "0x0000001E: 30 Frames",
+      "0x00000032: 50 Frames",
+      "0x00000064: 100 Frames"
+    ],
+    "Description": "Sets the number of recent frames retained in Reflex timing history.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x108BB793",
+    "Id": 277591955,
+    "Name": "Reflex Sleep - Overall Adaptation Divisor",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000005",
+    "StockDefault": "0x00000014",
+    "Options": [
+      "0x00000005: 5 [APPLIED]",
+      "0x0000000A: 10",
+      "0x0000000F: 15",
+      "0x00000014: 20",
+      "0x00000028: 40"
+    ],
+    "Description": "Sets the overall per-frame adaptation divisor for the Reflex sleep target.",
+    "MinDriver": "621+",
+    "MinDriverVersion": 62101
+  },
+  {
+    "IdHex": "0x1094F157",
+    "Id": 278196567,
+    "Name": "G-SYNC - Global Enable",
+    "Tier": "All RTX Series",
+    "Group": "G-SYNC & Variable Refresh Rate",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls the master G-SYNC variable refresh rate state for the profile.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x1094F1F7",
+    "Id": 278196727,
+    "Name": "G-SYNC - Operating Mode",
+    "Tier": "All RTX Series",
+    "Group": "G-SYNC & Variable Refresh Rate",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: Fullscreen Only",
+      "0x00000002: Fullscreen & Windowed"
+    ],
+    "Description": "Selects whether G-SYNC operates in fullscreen modes, windowed modes, or is disabled.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x1095F16F",
+    "Id": 278262127,
+    "Name": "Variable Refresh Rate - Overlay Indicator",
+    "Tier": "All RTX Series",
+    "Group": "G-SYNC & Variable Refresh Rate",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Disabled [APPLIED]",
+      "0x00000001: Enabled"
+    ],
+    "Description": "Controls the on-screen G-SYNC and Variable Refresh Rate status indicator.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x109B7DB3",
+    "Id": 278625715,
+    "Name": "Reflex Sleep - Variance Recovery Mode",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Mode 0 [APPLIED]",
+      "0x00000001: Mode 1",
+      "0x00000002: Mode 2",
+      "0x00000003: Mode 3"
+    ],
+    "Description": "Selects the Reflex sleep variance recovery mode.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10A879AC",
+    "Id": 279476652,
+    "Name": "G-SYNC - Application Requested State",
+    "Tier": "All RTX Series",
+    "Group": "G-SYNC & Variable Refresh Rate",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Allow",
+      "0x00000001: Force Off [APPLIED]",
+      "0x00000002: Disallow",
+      "0x00000003: Ultra Low Motion Blur",
+      "0x00000004: Fixed Refresh Rate"
+    ],
+    "Description": "Controls how application G-SYNC requests are handled for the profile.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10A879CE",
+    "Id": 279476686,
+    "Name": "Variable Refresh Rate - Profile Control",
+    "Tier": "All RTX Series",
+    "Group": "G-SYNC & Variable Refresh Rate",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Disabled [APPLIED]",
+      "0x00000001: Enabled",
+      "0x9F95128E: Not Supported"
+    ],
+    "Description": "Controls Variable Refresh Rate engagement for the profile.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10A879CF",
+    "Id": 279476687,
+    "Name": "G-SYNC - Application State",
+    "Tier": "All RTX Series",
+    "Group": "G-SYNC & Variable Refresh Rate",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Allow",
+      "0x00000001: Force Fixed Refresh [APPLIED]",
+      "0x00000002: Force G-SYNC On"
+    ],
+    "Description": "Controls per-application G-SYNC override state.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10C158AD",
+    "Id": 281106605,
+    "Name": "Compute Performance Indicator",
+    "Tier": "All RTX Series",
+    "Group": "GPU Power, Clocks & Boost",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls large-page compute memory indicator behavior.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10D2BB16",
+    "Id": 282245910,
+    "Name": "Anisotropic Filtering - Mode",
+    "Tier": "All RTX Series",
+    "Group": "Shader Compiler & Textures",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Application Controlled [APPLIED]",
+      "0x00000001: User-Defined"
+    ],
+    "Description": "Selects whether anisotropic filtering is controlled by the application or forced by 0x101E61A9.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10E41E06",
+    "Id": 283385350,
+    "Name": "Streamline - DLL Override",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls whether the driver substitutes bundled Streamline DLLs with driver-managed versions.",
+    "MinDriver": "621+",
+    "MinDriverVersion": 62101
+  },
+  {
+    "IdHex": "0x10F0F7A8",
+    "Id": 284227496,
+    "Name": "Reflex Sleep - Sleep Reduction Target",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000BB8",
+    "StockDefault": "0x000005DC",
+    "Options": [
+      "0x00000000: 0 us",
+      "0x00000064: 100 us",
+      "0x000000C8: 200 us",
+      "0x0000012C: 300 us",
+      "0x000001F4: 500 us",
+      "0x000002EE: 750 us",
+      "0x000003E8: 1000 us",
+      "0x000005DC: 1500 us",
+      "0x000007D0: 2000 us",
+      "0x00000BB8: 3000 us [APPLIED]"
+    ],
+    "Description": "Sets the microsecond reduction target subtracted from frame slack in the Reflex sleep calculation.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10F2D578",
+    "Id": 284349816,
+    "Name": "Reflex Sleep - Starting Sleep Target",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000320",
+    "Options": [
+      "0x00000000: 0 us [APPLIED]",
+      "0x000000C8: 200 us",
+      "0x00000190: 400 us",
+      "0x000001F4: 500 us",
+      "0x00000320: 800 us",
+      "0x000003E8: 1000 us"
+    ],
+    "Description": "Sets the initial baseline sleep target in microseconds.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10F57A39",
+    "Id": 284523065,
+    "Name": "Reflex Sleep - Secondary Baseline Offset",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": true,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000064",
+    "Options": [
+      "0x00000000: 0 [APPLIED]",
+      "0x00000002: 2",
+      "0x00000005: 5",
+      "0x00000032: 50",
+      "0x00000064: 100",
+      "0x000000C8: 200"
+    ],
+    "Description": "Sets the secondary baseline offset subtracted in Reflex sleep error calculation.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10F9DC80",
+    "Id": 284810368,
+    "Name": "Optimus - Compatibility Flags",
+    "Tier": "All RTX Series",
+    "Group": "GPU Power, Clocks & Boost",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x80000000",
+    "StockDefault": "0x00000010",
+    "Options": [
+      "0x00000000: Integrated GPU",
+      "0x00000001: Discrete GPU",
+      "0x00000002: User Editable",
+      "0x00000004: Video Profile",
+      "0x00000008: Varying",
+      "0x00000010: Auto-Select",
+      "0x80000000: Override [APPLIED]"
+    ],
+    "Description": "Sets NVIDIA Optimus GPU-routing compatibility flags.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x10F9DC84",
+    "Id": 284810372,
+    "Name": "Optimus - Rendering Mode Options",
+    "Tier": "All RTX Series",
+    "Group": "GPU Power, Clocks & Boost",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000200",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Default Rendering Mode",
+      "0x00000001: Disable Async Present",
+      "0x00000008: Video DRM App Detect",
+      "0x00000010: Ignore Overrides",
+      "0x00000040: Enable DWM Async Present",
+      "0x00000100: Allow Inheritance",
+      "0x00000200: Disable Wrappers [APPLIED]",
+      "0x00000400: Disable DXGI Wrappers",
+      "0x00000800: Prune Unsupported Formats",
+      "0x00002000: Enable iGPU Transcoding",
+      "0x00004000: Disable CUDA"
+    ],
+    "Description": "Sets per-application Optimus presentation and wrapper flags.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x1194F158",
+    "Id": 294973784,
+    "Name": "G-SYNC - Application Mode",
+    "Tier": "All RTX Series",
+    "Group": "G-SYNC & Variable Refresh Rate",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: Fullscreen Only",
+      "0x00000002: Fullscreen & Windowed"
+    ],
+    "Description": "Controls per-application G-SYNC engagement mode.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x208E55E3",
+    "Id": 546199011,
+    "Name": "OpenGL - Maximum Pre-Rendered Frames",
+    "Tier": "All RTX Series",
+    "Group": "NVIDIA Reflex & Sleep Pacing",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Application Controlled",
+      "0x00000001: 1 Frame [APPLIED]",
+      "0x00000002: 2 Frames",
+      "0x00000003: 3 Frames",
+      "0x00000004: 4 Frames"
+    ],
+    "Description": "Sets the maximum number of pre-rendered frames in OpenGL and Vulkan presentation.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x50166C5E",
+    "Id": 1343646814,
+    "Name": "CUDA - Force P2 Power State",
+    "Tier": "All RTX Series",
+    "Group": "GPU Power, Clocks & Boost",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000001",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On"
+    ],
+    "Description": "Controls whether CUDA workloads drop GPU memory clocks from P0 to P2 power state.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x50778991",
+    "Id": 1350011281,
+    "Name": "CUDA - Manual Clock Boosting",
+    "Tier": "All RTX Series",
+    "Group": "GPU Power, Clocks & Boost",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000001",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Default",
+      "0x00000001: Enabled [APPLIED]",
+      "0x00000002: Disabled"
+    ],
+    "Description": "Controls manual CUDA clock boosting.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  },
+  {
+    "IdHex": "0x80857A28",
+    "Id": 2156231208,
+    "Name": "NVIDIA Driver Usage Telemetry",
+    "Tier": "All RTX Series",
+    "Group": "Overlays, Telemetry & Filters",
+    "IsNonPublic": false,
+    "AppliedDisplay": "0x00000000",
+    "StockDefault": "0x00000000",
+    "Options": [
+      "0x00000000: Off [APPLIED]",
+      "0x00000001: On",
+      "0x00000002: Mode 2"
+    ],
+    "Description": "Controls driver application-usage statistics collection.",
+    "MinDriver": "",
+    "MinDriverVersion": 0
+  }
+]

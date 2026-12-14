@@ -27,11 +27,14 @@ internal sealed record DetectedGpuInfo(
     RtxSeries Series,
     uint ArchitectureId,
     uint DriverVersion,
-    string FormattedDriverVersion);
+    string FormattedDriverVersion,
+    uint MemoryBusBits = 0,
+    uint VramMegabytes = 0);
 
 internal static class NvApiInterop
 {
-    public const uint MinimumDriverVersion = 62140u;
+    public const uint RecommendedDriverVersion = 62140u;
+    public const uint MinimumDriverVersion = 57000u;
 
     private const int UnicodeBytes = 4096;
     private const int BinaryMaxBytes = 4096;
@@ -53,7 +56,7 @@ internal static class NvApiInterop
     private const int OffsetProfileNumOfSettings = 4112;
 
     private const int NvApiEndEnumeration = -7;
-    private const int NvApiSettingNotFound = -185;
+    private const int NvApiSettingNotFound = -160;
 
     [DllImport("nvapi64.dll", EntryPoint = "nvapi_QueryInterface", CallingConvention = CallingConvention.Cdecl)]
     private static extern IntPtr QueryInterface(uint id);
@@ -72,6 +75,9 @@ internal static class NvApiInterop
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate int GpuGetArchInfoDelegate(IntPtr gpuHandle, IntPtr archInfoPtr);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate int GpuGetUIntPropertyDelegate(IntPtr gpuHandle, out uint value);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate int DrsCreateSessionDelegate(out IntPtr session);
@@ -126,6 +132,8 @@ internal static class NvApiInterop
     private static EnumPhysicalGpusDelegate? _enumGpus;
     private static GpuGetFullNameDelegate? _getFullName;
     private static GpuGetArchInfoDelegate? _getArchInfo;
+    private static GpuGetUIntPropertyDelegate? _getRamBusWidth;
+    private static GpuGetUIntPropertyDelegate? _getVramSizeKb;
     private static DrsCreateSessionDelegate? _createSession;
     private static DrsDestroySessionDelegate? _destroySession;
     private static DrsLoadSettingsDelegate? _loadSettings;
@@ -180,6 +188,8 @@ internal static class NvApiInterop
             _enumGpus = Resolve<EnumPhysicalGpusDelegate>(0xE5AC921Fu);
             _getFullName = Resolve<GpuGetFullNameDelegate>(0xCEEE8E9Fu);
             _getArchInfo = Resolve<GpuGetArchInfoDelegate>(0xD8265D24u);
+            _getRamBusWidth = Resolve<GpuGetUIntPropertyDelegate>(0x7975C581u);
+            _getVramSizeKb = Resolve<GpuGetUIntPropertyDelegate>(0x46FBEB03u);
             _createSession = Resolve<DrsCreateSessionDelegate>(0x0694D52Eu);
             _destroySession = Resolve<DrsDestroySessionDelegate>(0xDAD9CFF8u);
             _loadSettings = Resolve<DrsLoadSettingsDelegate>(0x375DBD6Bu);
@@ -211,7 +221,12 @@ internal static class NvApiInterop
 
     public static bool IsDriverVersionSupported(uint driverVersion)
     {
-        return driverVersion >= MinimumDriverVersion;
+        return driverVersion == 0 || driverVersion >= MinimumDriverVersion;
+    }
+
+    public static bool IsDriverVersionRecommended(uint driverVersion)
+    {
+        return driverVersion >= RecommendedDriverVersion;
     }
 
     public static string FormatDriverVersion(uint driverVersion)
@@ -255,7 +270,9 @@ internal static class NvApiInterop
             string name = ReadGpuName(gpu);
             uint archId = ReadGpuArchId(gpu);
             RtxSeries series = ClassifyRtxSeries(archId, name);
-            var candidate = new DetectedGpuInfo(true, name, series, archId, driverVersion, formattedDriver);
+            uint busBits = _getRamBusWidth is not null && _getRamBusWidth(gpu, out uint bw) == 0 ? bw : 0u;
+            uint vramMb = _getVramSizeKb is not null && _getVramSizeKb(gpu, out uint vk) == 0 ? vk / 1024u : 0u;
+            var candidate = new DetectedGpuInfo(true, name, series, archId, driverVersion, formattedDriver, busBits, vramMb);
             if (best is null || candidate.Series > best.Series)
             {
                 best = candidate;
@@ -367,20 +384,28 @@ internal static class NvApiInterop
         });
     }
 
-    public static void ApplySeriesProfile(RtxSeries series)
+    public static (int Written, int Removed, List<string> Warnings) ApplySeriesProfile(
+        RtxSeries series,
+        IReadOnlySet<uint>? enabledIds = null,
+        IReadOnlyDictionary<uint, uint>? customDwords = null,
+        IReadOnlyDictionary<uint, ulong>? customQwords = null,
+        Action<string>? log = null)
     {
         if (series == RtxSeries.Unsupported)
         {
             throw new InvalidOperationException("Unsupported GPU series.");
         }
 
-        uint driverVersion = ReadDriverVersion();
-        if (!IsDriverVersionSupported(driverVersion))
+        DetectedGpuInfo gpu = DetectInstalledGpu();
+        if (gpu.DriverVersion > 0 && !IsDriverVersionRecommended(gpu.DriverVersion))
         {
-            throw new InvalidOperationException($"NVIDIA Driver 621.40 or newer is required (detected {FormatDriverVersion(driverVersion)}).");
+            log?.Invoke($"Driver {gpu.FormattedDriverVersion} detected (621.40+ recommended; newer setting IDs unsupported by this driver will be skipped gracefully).");
         }
 
-        var (dwords, qwords, excludedIds) = ProfileCatalog.BuildForSeries(series);
+        var (dwords, qwords, excludedIds) = ProfileCatalog.BuildForSeries(series, gpu.MemoryBusBits);
+        int written = 0;
+        int removed = 0;
+        var warnings = new List<string>();
 
         WithSession(session =>
         {
@@ -388,22 +413,113 @@ internal static class NvApiInterop
 
             foreach (uint excludedId in excludedIds)
             {
-                ClearSingleOverride(session, profile, excludedId);
+                try
+                {
+                    ClearSingleOverride(session, profile, excludedId);
+                    removed++;
+                }
+                catch (Exception ex)
+                {
+                    warnings.Add($"Skipped clear 0x{excludedId:X8}: {ex.Message}");
+                }
             }
 
             foreach (var entry in dwords)
             {
-                WriteDwordSetting(session, profile, entry.Id, entry.Value);
+                if (enabledIds is not null && !enabledIds.Contains(entry.Id)) continue;
+                uint val = customDwords is not null && customDwords.TryGetValue(entry.Id, out uint ov) ? ov : entry.Value;
+                try
+                {
+                    WriteDwordSetting(session, profile, entry.Id, val);
+                    written++;
+                }
+                catch (Exception ex)
+                {
+                    string warn = $"Skipped 0x{entry.Id:X8} (0x{val:X8}): {ex.Message}";
+                    warnings.Add(warn);
+                    log?.Invoke(warn);
+                }
             }
 
             foreach (var entry in qwords)
             {
-                WriteQwordSetting(session, profile, entry.Id, entry.Value);
+                if (enabledIds is not null && !enabledIds.Contains(entry.Id)) continue;
+                ulong val = customQwords is not null && customQwords.TryGetValue(entry.Id, out ulong ov) ? ov : entry.Value;
+                try
+                {
+                    WriteQwordSetting(session, profile, entry.Id, val);
+                    written++;
+                }
+                catch (Exception ex)
+                {
+                    string warn = $"Skipped 0x{entry.Id:X8} (0x{val:X16}): {ex.Message}";
+                    warnings.Add(warn);
+                    log?.Invoke(warn);
+                }
             }
 
             SaveSession(session);
             return 0;
         });
+
+        return (written, removed, warnings);
+    }
+
+    public static (int Restored, int Removed, List<string> Warnings) RestoreManagedDelta(
+        IReadOnlyList<SavedSettingEntry> writes,
+        IReadOnlyList<uint> removals,
+        Action<string>? log = null)
+    {
+        int restored = 0;
+        int removed = 0;
+        var warnings = new List<string>();
+
+        WithSession(session =>
+        {
+            if (!TryFindCs2Profile(session, out IntPtr profile))
+            {
+                if (writes.Count == 0)
+                {
+                    return 0;
+                }
+                profile = FindOrCreateCs2Profile(session);
+            }
+
+            foreach (uint id in removals)
+            {
+                try
+                {
+                    ClearSingleOverride(session, profile, id);
+                    removed++;
+                }
+                catch (Exception ex)
+                {
+                    string warn = $"Could not clear 0x{id:X8}: {ex.Message}";
+                    warnings.Add(warn);
+                    log?.Invoke(warn);
+                }
+            }
+
+            foreach (var entry in writes)
+            {
+                try
+                {
+                    WriteSavedSetting(session, profile, entry);
+                    restored++;
+                }
+                catch (Exception ex)
+                {
+                    string warn = $"Could not restore 0x{entry.Id:X8}: {ex.Message}";
+                    warnings.Add(warn);
+                    log?.Invoke(warn);
+                }
+            }
+
+            SaveSession(session);
+            return 0;
+        });
+
+        return (restored, removed, warnings);
     }
 
     public static void RestoreSnapshot(bool profileExistedAtFirstBoot, IReadOnlyList<SavedSettingEntry> savedSettings)

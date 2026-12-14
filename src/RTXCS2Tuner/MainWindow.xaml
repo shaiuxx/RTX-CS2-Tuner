@@ -1,129 +1,703 @@
 <Window x:Class="RTXCS2Tuner.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="RootWindow"
         Title="RTX CS2 Tuner"
-        Width="490"
-        Height="404"
-        ResizeMode="CanMinimize"
+        Width="900"
+        Height="746"
+        MinWidth="860"
+        MinHeight="720"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BgMainBrush}"
+        Background="{StaticResource VillaCanvasBrush}"
         FontFamily="Segoe UI"
         Loaded="Window_Loaded"
+        Closed="Window_Closed"
         SourceInitialized="Window_SourceInitialized">
-    <Grid Margin="22,18,22,20">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="12" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="10" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="1" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="12" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="76" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0">
+        <Grid Grid.Row="0" Margin="36,24,36,20">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="RTX CS2 Tuner"
-                       Foreground="{StaticResource TextPrimaryBrush}"
-                       FontSize="20"
-                       FontWeight="Bold"
-                       VerticalAlignment="Center" />
-            <Border x:Name="SeriesBadge"
-                    Grid.Column="1"
-                    Background="#1D2712"
-                    BorderBrush="#3C5A14"
-                    BorderThickness="1"
-                    CornerRadius="6"
-                    Padding="10,4"
-                    VerticalAlignment="Center">
-                <TextBlock x:Name="SeriesBadgeText"
-                           Text="Detecting..."
-                           Foreground="#9EE022"
-                           FontSize="12"
-                           FontWeight="SemiBold" />
-            </Border>
+
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="RTX CS2 Tuner"
+                               Foreground="#F5F6F8"
+                               FontSize="22"
+                               FontWeight="SemiBold" />
+                    <TextBlock x:Name="AppVersionText"
+                               Text="v0.2.0"
+                               Foreground="#5E6574"
+                               FontFamily="Consolas"
+                               FontSize="11.5"
+                               VerticalAlignment="Bottom"
+                               Margin="10,0,0,3" />
+                </StackPanel>
+                <TextBlock x:Name="HardwareSummaryText"
+                           Text="Detecting NVIDIA RTX hardware..."
+                           Foreground="#808795"
+                           FontSize="12.5"
+                           Margin="0,6,0,0" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="UpdateCheckButton"
+                            Content="Check for Updates"
+                            Height="32"
+                            Padding="13,0"
+                            Margin="0,0,8,0"
+                            Style="{StaticResource VillaSecondaryButton}"
+                            Click="UpdateCheck_Click" />
+                    <Button x:Name="LogViewButton"
+                            Content="Log"
+                            Height="32"
+                            Padding="13,0"
+                            Margin="0,0,8,0"
+                            Style="{StaticResource VillaSecondaryButton}"
+                            Click="ToggleLogView_Click" />
+                    <Button Content="Reference  ↗"
+                            Height="32"
+                            Padding="13,0"
+                            Style="{StaticResource VillaSecondaryButton}"
+                            Click="OpenReference_Click" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <TextBlock Text="Auto-check updates"
+                               Foreground="#6E7583"
+                               FontSize="11.5"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <CheckBox x:Name="AutoUpdateSwitch"
+                              IsChecked="True"
+                              Style="{StaticResource VillaSwitch}"
+                              Checked="AutoUpdateSwitch_Changed"
+                              Unchecked="AutoUpdateSwitch_Changed" />
+                </StackPanel>
+            </StackPanel>
         </Grid>
 
-        <Border Grid.Row="2"
-                Background="{StaticResource BgCardBrush}"
-                BorderBrush="{StaticResource BorderCardBrush}"
-                BorderThickness="1"
-                CornerRadius="10"
-                Padding="14,11">
-            <StackPanel>
-                <TextBlock Text="DETECTED GRAPHICS CARD"
-                           Foreground="#6E778A"
-                           FontSize="10.5"
-                           FontWeight="SemiBold" />
-                <TextBlock x:Name="GpuNameText"
-                           Text="Checking installed GPU..."
-                           Foreground="{StaticResource TextPrimaryBrush}"
-                           FontSize="14.5"
-                           FontWeight="SemiBold"
-                           Margin="0,3,0,0"
-                           TextTrimming="CharacterEllipsis" />
-                <TextBlock x:Name="BackupPathText"
-                           Text="Preparing AppData backup..."
-                           Foreground="{StaticResource TextSecondaryBrush}"
-                           FontSize="11.5"
-                           Margin="0,5,0,0"
-                           TextTrimming="CharacterEllipsis" />
-            </StackPanel>
-        </Border>
+        <Rectangle Grid.Row="1" Fill="#1D2027" Margin="36,0" />
+
+        <Grid Grid.Row="2" Margin="36,24,36,16">
+            <DockPanel x:Name="ModulesGridView" Visibility="Visible">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Advanced Mode"
+                                   Foreground="#8D94A2"
+                                   FontSize="12.5"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0" />
+                        <CheckBox x:Name="AdvancedModeSwitch"
+                                  IsChecked="False"
+                                  Style="{StaticResource VillaSwitch}"
+                                  Checked="AdvancedMode_Changed"
+                                  Unchecked="AdvancedMode_Changed" />
+
+                        <Rectangle Width="1" Height="16" Fill="#262A34" Margin="18,0" VerticalAlignment="Center" />
+
+                        <TextBlock Text="Select All"
+                                   Foreground="#B6BCC8"
+                                   FontSize="12.5"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,10,0" />
+                        <CheckBox x:Name="MasterSelectAllBox"
+                                  IsChecked="True"
+                                  Style="{StaticResource VillaSwitch}"
+                                  Click="MasterSelectAll_Click" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Optimization Modules"
+                                   Foreground="#E6E9EF"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="ActiveSummaryPill"
+                                   Text="100 of 100 active"
+                                   Foreground="#6D7483"
+                                   FontSize="12.5"
+                                   Margin="12,0,0,0"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </DockPanel>
+
+                <ItemsControl x:Name="ModulesItemsControl" Margin="0,0,-14,-14">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="3" Rows="3" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,14,14"
+                                    CornerRadius="0"
+                                    BorderThickness="1"
+                                    SnapsToDevicePixels="True">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#0E1013" />
+                                        <Setter Property="BorderBrush" Value="#1B1E25" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsAnyEnabled}" Value="True">
+                                                <Setter Property="Background" Value="#13151A" />
+                                                <Setter Property="BorderBrush" Value="#272B35" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Rectangle Height="2" VerticalAlignment="Top">
+                                        <Rectangle.Style>
+                                            <Style TargetType="Rectangle">
+                                                <Setter Property="Fill" Value="Transparent" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsAnyEnabled}" Value="True">
+                                                        <Setter Property="Fill" Value="#EAECEF" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Rectangle.Style>
+                                    </Rectangle>
+
+                                    <Grid Margin="18,16,18,15">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <DockPanel Grid.Row="0">
+                                            <CheckBox DockPanel.Dock="Right"
+                                                      IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                                      Style="{StaticResource VillaSwitch}" />
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding IndexCode}"
+                                                           Foreground="#555C69"
+                                                           FontFamily="Consolas"
+                                                           FontSize="11"
+                                                           VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding DriverTagText}"
+                                                           Visibility="{Binding HasDriver621Items, Converter={StaticResource BoolToVis}}"
+                                                           FontFamily="Consolas"
+                                                           FontSize="10.5"
+                                                           Margin="7,0,0,0"
+                                                           VerticalAlignment="Center">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Foreground" Value="#7B8BA6" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasDriverWarning}" Value="True">
+                                                                    <Setter Property="Foreground" Value="#E0B063" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                        <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,8,0,6">
+                                            <TextBlock Text="{Binding ShortTitle}"
+                                                       FontSize="14.5"
+                                                       FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="#6F7685" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsAnyEnabled}" Value="True">
+                                                                <Setter Property="Foreground" Value="#F3F4F6" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding SummaryLine}"
+                                                       Foreground="#747B89"
+                                                       FontSize="11.5"
+                                                       Margin="0,4,0,0"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+
+                                        <DockPanel Grid.Row="2">
+                                            <Button DockPanel.Dock="Right"
+                                                    Content="Customize  ›"
+                                                    Tag="{Binding Title}"
+                                                    Visibility="{Binding IsChecked, ElementName=AdvancedModeSwitch, Converter={StaticResource BoolToVis}}"
+                                                    Style="{StaticResource VillaGhostLinkButton}"
+                                                    Click="CustomizeGroup_Click" />
+                                            <TextBlock Text="{Binding CountTag}"
+                                                       Foreground="#777E8D"
+                                                       FontSize="11.5"
+                                                       VerticalAlignment="Center" />
+                                        </DockPanel>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+
+            <DockPanel x:Name="ModuleDetailView" Visibility="Collapsed">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+                    <Button DockPanel.Dock="Left"
+                            Content="←  Modules"
+                            Height="34"
+                            Padding="14,0"
+                            Margin="0,0,16,0"
+                            Style="{StaticResource VillaSecondaryButton}"
+                            Click="BackToModules_Click" />
+
+                    <Border DockPanel.Dock="Right"
+                            Width="220"
+                            Height="34"
+                            Background="#121418"
+                            BorderBrush="#242832"
+                            BorderThickness="1">
+                        <Grid>
+                            <TextBox x:Name="DetailSearchBox"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Foreground="#F3F4F6"
+                                     CaretBrush="White"
+                                     FontSize="12"
+                                     Padding="12,0"
+                                     VerticalContentAlignment="Center"
+                                     TextChanged="DetailSearchBox_TextChanged" />
+                            <TextBlock Text="Filter settings..."
+                                       Foreground="#5D6472"
+                                       FontSize="12"
+                                       Margin="12,0,0,0"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=DetailSearchBox}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="DetailModuleTitleText"
+                                   Text="05  DX11 Threading"
+                                   Foreground="#F3F4F6"
+                                   FontSize="15"
+                                   FontWeight="SemiBold" />
+                        <TextBlock x:Name="DetailModuleSubText"
+                                   Text="9 of 9 settings active  ·  Pick an option or double-click hex to edit"
+                                   Foreground="#757C8A"
+                                   FontSize="11.5" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Border Background="#111317" BorderBrush="#1F222A" BorderThickness="1">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="DetailSettingsList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Height="54" BorderBrush="#1A1D24" BorderThickness="0,0,0,1" Padding="20,0">
+                                        <Grid VerticalAlignment="Center">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="196" />
+                                                <ColumnDefinition Width="48" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0" Margin="0,0,14,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}"
+                                                           Foreground="#EEF0F4"
+                                                           FontSize="13"
+                                                           FontWeight="SemiBold"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Foreground="#6E7585"
+                                                           FontSize="11"
+                                                           Margin="0,1.5,0,0"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           Text="{Binding SubtitleLine}" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1"
+                                                        Orientation="Horizontal"
+                                                        VerticalAlignment="Center"
+                                                        Margin="0,0,12,0">
+                                                <Border Visibility="{Binding HasDriverBadge, Converter={StaticResource BoolToVis}}"
+                                                        ToolTip="{Binding DriverBadgeTooltip}"
+                                                        BorderThickness="1"
+                                                        Padding="7,2"
+                                                        Margin="0,0,6,0"
+                                                        VerticalAlignment="Center">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="#151A24" />
+                                                            <Setter Property="BorderBrush" Value="#384760" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsDriverBelowMin}" Value="True">
+                                                                    <Setter Property="Background" Value="#231B11" />
+                                                                    <Setter Property="BorderBrush" Value="#8F6A30" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock Text="{Binding DriverBadgeText}"
+                                                               FontFamily="Consolas"
+                                                               FontSize="10.5"
+                                                               FontWeight="SemiBold">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#B9CBE8" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsDriverBelowMin}" Value="True">
+                                                                        <Setter Property="Foreground" Value="#E9BD74" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
+
+                                                <Border Visibility="{Binding IsNonPublic, Converter={StaticResource BoolToVis}}"
+                                                        Background="#181B22"
+                                                        BorderBrush="#353B48"
+                                                        BorderThickness="1"
+                                                        Padding="7,2"
+                                                        VerticalAlignment="Center">
+                                                    <TextBlock Text="Hidden" Foreground="#CFD4DE" FontSize="10.5" FontWeight="SemiBold" />
+                                                </Border>
+                                            </StackPanel>
+
+                                            <Grid Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0">
+                                                <StackPanel Orientation="Horizontal"
+                                                            Visibility="{Binding IsNotEditing, Converter={StaticResource BoolToVis}}">
+                                                    <Button Content="↺"
+                                                            ToolTip="Reset to preset hex value"
+                                                            Visibility="{Binding IsCustom, Converter={StaticResource BoolToVis}}"
+                                                            Style="{StaticResource VillaGhostLinkButton}"
+                                                            FontSize="13"
+                                                            Margin="0,0,8,0"
+                                                            Click="ResetHex_Click" />
+
+                                                    <Border x:Name="HexControlBox"
+                                                            Height="28"
+                                                            SnapsToDevicePixels="True">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Background" Value="#14171D" />
+                                                                <Setter Property="BorderBrush" Value="#252933" />
+                                                                <Setter Property="BorderThickness" Value="1" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsCustom}" Value="True">
+                                                                        <Setter Property="Background" Value="#1B1F28" />
+                                                                        <Setter Property="BorderBrush" Value="#EAECEF" />
+                                                                    </DataTrigger>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter Property="BorderBrush" Value="#7A8294" />
+                                                                    </Trigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+
+                                                            <Border Grid.Column="0"
+                                                                    Padding="10,0"
+                                                                    Background="Transparent"
+                                                                    Cursor="Hand"
+                                                                    ToolTip="Double-click to type custom hex value"
+                                                                    MouseLeftButtonDown="HexValue_MouseLeftButtonDown">
+                                                                <TextBlock Text="{Binding TargetHex}"
+                                                                           Foreground="#ECEEF2"
+                                                                           FontFamily="Consolas"
+                                                                           FontSize="11.5"
+                                                                           FontWeight="SemiBold"
+                                                                           VerticalAlignment="Center" />
+                                                            </Border>
+
+                                                            <Button Grid.Column="1"
+                                                                    Width="24"
+                                                                    Cursor="Hand"
+                                                                    ToolTip="Show preset hex options"
+                                                                    Click="OptionsDropdownButton_Click">
+                                                                <Button.Template>
+                                                                    <ControlTemplate TargetType="Button">
+                                                                        <Border x:Name="DropBg"
+                                                                                Background="#191C24"
+                                                                                BorderBrush="#272C37"
+                                                                                BorderThickness="1,0,0,0">
+                                                                            <TextBlock Text="▾"
+                                                                                       Foreground="#9BA2B2"
+                                                                                       FontSize="10.5"
+                                                                                       HorizontalAlignment="Center"
+                                                                                       VerticalAlignment="Center" />
+                                                                        </Border>
+                                                                        <ControlTemplate.Triggers>
+                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                <Setter TargetName="DropBg" Property="Background" Value="#242936" />
+                                                                            </Trigger>
+                                                                        </ControlTemplate.Triggers>
+                                                                    </ControlTemplate>
+                                                                </Button.Template>
+                                                            </Button>
+
+                                                            <Popup IsOpen="{Binding IsDropdownOpen, Mode=TwoWay}"
+                                                                   PlacementTarget="{Binding ElementName=HexControlBox}"
+                                                                   Placement="Bottom"
+                                                                   HorizontalOffset="-184"
+                                                                   StaysOpen="False"
+                                                                   AllowsTransparency="True"
+                                                                   PopupAnimation="None">
+                                                                <Border Background="#111318"
+                                                                        BorderBrush="#3A4050"
+                                                                        BorderThickness="1"
+                                                                        Width="320"
+                                                                        MaxHeight="290"
+                                                                        SnapsToDevicePixels="True">
+                                                                    <DockPanel>
+                                                                        <Border DockPanel.Dock="Bottom"
+                                                                                BorderBrush="#232833"
+                                                                                BorderThickness="0,1,0,0"
+                                                                                Background="#0D0F13">
+                                                                            <Button Click="DropdownCustomHex_Click"
+                                                                                    Cursor="Hand"
+                                                                                    HorizontalContentAlignment="Left">
+                                                                                <Button.Template>
+                                                                                    <ControlTemplate TargetType="Button">
+                                                                                        <Border x:Name="CustBg" Background="Transparent" Padding="12,8">
+                                                                                            <TextBlock Text="Enter Custom 0x Hex..."
+                                                                                                       Foreground="#C8CFD9"
+                                                                                                       FontSize="11.5"
+                                                                                                       FontWeight="SemiBold" />
+                                                                                        </Border>
+                                                                                        <ControlTemplate.Triggers>
+                                                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                                                <Setter TargetName="CustBg" Property="Background" Value="#1B1F28" />
+                                                                                            </Trigger>
+                                                                                        </ControlTemplate.Triggers>
+                                                                                    </ControlTemplate>
+                                                                                </Button.Template>
+                                                                            </Button>
+                                                                        </Border>
+
+                                                                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                                            <ItemsControl ItemsSource="{Binding PresetOptions}">
+                                                                                <ItemsControl.ItemTemplate>
+                                                                                    <DataTemplate>
+                                                                                        <Button Click="PresetOptionItem_Click"
+                                                                                                Tag="{Binding}"
+                                                                                                Cursor="Hand">
+                                                                                            <Button.Template>
+                                                                                                <ControlTemplate TargetType="Button">
+                                                                                                    <Border x:Name="OptBg"
+                                                                                                            Background="Transparent"
+                                                                                                            BorderBrush="#1A1D25"
+                                                                                                            BorderThickness="0,0,0,1"
+                                                                                                            Padding="12,8">
+                                                                                                        <DockPanel>
+                                                                                                            <Border DockPanel.Dock="Right"
+                                                                                                                    Visibility="{Binding IsPresetDefault, Converter={StaticResource BoolToVis}}"
+                                                                                                                    Background="#232834"
+                                                                                                                    Padding="6,1.5"
+                                                                                                                    Margin="8,0,0,0"
+                                                                                                                    VerticalAlignment="Center">
+                                                                                                                <TextBlock Text="Preset" Foreground="#D4DAE5" FontSize="9.5" FontWeight="SemiBold" />
+                                                                                                            </Border>
+                                                                                                            <StackPanel>
+                                                                                                                <TextBlock Text="{Binding Label}"
+                                                                                                                           Foreground="#EFF1F5"
+                                                                                                                           FontSize="12"
+                                                                                                                           TextWrapping="Wrap" />
+                                                                                                                <TextBlock Text="{Binding HexText}"
+                                                                                                                           Foreground="#7B8291"
+                                                                                                                           FontFamily="Consolas"
+                                                                                                                           FontSize="10.5"
+                                                                                                                           Margin="0,1,0,0" />
+                                                                                                            </StackPanel>
+                                                                                                        </DockPanel>
+                                                                                                    </Border>
+                                                                                                    <ControlTemplate.Triggers>
+                                                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                                                            <Setter TargetName="OptBg" Property="Background" Value="#1B1F29" />
+                                                                                                        </Trigger>
+                                                                                                    </ControlTemplate.Triggers>
+                                                                                                </ControlTemplate>
+                                                                                            </Button.Template>
+                                                                                        </Button>
+                                                                                    </DataTemplate>
+                                                                                </ItemsControl.ItemTemplate>
+                                                                            </ItemsControl>
+                                                                        </ScrollViewer>
+                                                                    </DockPanel>
+                                                                </Border>
+                                                            </Popup>
+                                                        </Grid>
+                                                    </Border>
+                                                </StackPanel>
+
+                                                <Border Visibility="{Binding IsEditing, Converter={StaticResource BoolToVis}}"
+                                                        Background="#0D0F13"
+                                                        BorderBrush="#F3F4F6"
+                                                        BorderThickness="1"
+                                                        Height="28">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Background="#1B1E26" BorderBrush="#2D323E" BorderThickness="0,0,1,0" Padding="7,0">
+                                                            <TextBlock Text="0x"
+                                                                       Foreground="#9BA2B0"
+                                                                       FontFamily="Consolas"
+                                                                       FontSize="11.5"
+                                                                       FontWeight="Bold"
+                                                                       VerticalAlignment="Center" />
+                                                        </Border>
+                                                        <TextBox Text="{Binding EditDigits, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                                 MaxLength="{Binding MaxHexDigits}"
+                                                                 Width="124"
+                                                                 Background="Transparent"
+                                                                 BorderThickness="0"
+                                                                 Foreground="#FFFFFF"
+                                                                 CaretBrush="White"
+                                                                 FontFamily="Consolas"
+                                                                 FontSize="11.5"
+                                                                 FontWeight="Bold"
+                                                                 Padding="7,0"
+                                                                 VerticalContentAlignment="Center"
+                                                                 CharacterCasing="Upper"
+                                                                 IsVisibleChanged="HexEditor_IsVisibleChanged"
+                                                                 PreviewTextInput="HexEditor_PreviewTextInput"
+                                                                 KeyDown="HexEditor_KeyDown"
+                                                                 LostFocus="HexEditor_LostFocus" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
+
+                                            <CheckBox Grid.Column="3"
+                                                      IsChecked="{Binding IsEnabled, Mode=TwoWay}"
+                                                      Style="{StaticResource VillaSwitch}"
+                                                      HorizontalAlignment="Right" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+            </DockPanel>
+
+            <DockPanel x:Name="ActivityLogView" Visibility="Collapsed">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+                    <Button DockPanel.Dock="Left"
+                            Content="←  Modules"
+                            Height="34"
+                            Padding="14,0"
+                            Margin="0,0,16,0"
+                            Style="{StaticResource VillaSecondaryButton}"
+                            Click="BackToModules_Click" />
+
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="CompareBackupButton"
+                                Content="Compare Backup"
+                                Height="34"
+                                Padding="14,0"
+                                Margin="0,0,10,0"
+                                Style="{StaticResource VillaSecondaryButton}"
+                                Click="CompareBackup_Click" />
+                        <Button x:Name="CopyLogButton"
+                                Content="Copy Log"
+                                Height="34"
+                                Padding="14,0"
+                                Style="{StaticResource VillaSecondaryButton}"
+                                Click="CopyLog_Click" />
+                    </StackPanel>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Session Activity Log"
+                                   Foreground="#F3F4F6"
+                                   FontSize="15"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="Read-only audit of hardware detection, applied settings, and verification"
+                                   Foreground="#757C8A"
+                                   FontSize="11.5" />
+                    </StackPanel>
+                </DockPanel>
+
+                <Border Background="#101216" BorderBrush="#1F222A" BorderThickness="1">
+                    <TextBox x:Name="ActivityLogBox"
+                             IsReadOnly="True"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="#C7CEDB"
+                             FontFamily="Consolas"
+                             FontSize="11.5"
+                             Padding="20,16"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Disabled" />
+                </Border>
+            </DockPanel>
+        </Grid>
+
+        <TextBlock Grid.Row="3"
+                   Margin="36,0,36,20"
+                   Foreground="#666D7B"
+                   FontSize="11.5"
+                   TextWrapping="Wrap"
+                   Text="Modifies official NVIDIA driver profile settings only, including undocumented per-generation entries not exposed in driver menus or NVIDIA Profile Inspector. Automatic first-boot backup saved in AppData." />
 
         <Border Grid.Row="4"
-                Background="#131720"
-                BorderBrush="#222836"
-                BorderThickness="1"
-                CornerRadius="8"
-                Padding="12,9">
-            <StackPanel>
-                <TextBlock Foreground="{StaticResource TextSecondaryBrush}"
-                           FontSize="11.5"
-                           LineHeight="16"
-                           TextWrapping="Wrap"
-                           Text="Modifies official NVIDIA driver profile entries, including undocumented hidden settings for each RTX 20, 30, 40, and 50 Series generation not exposed in driver menus or NVIDIA Profile Inspector. Does not touch CS2 game files, memory, or run in the background." />
-                <TextBlock Foreground="#7E879B"
-                           FontSize="11"
-                           LineHeight="15.5"
-                           Margin="0,5,0,0"
-                           TextWrapping="Wrap"
-                           Text="How to use: Close CS2 first, click Tune CS2 (or Restore My Defaults), then close this app and launch CS2. Re-apply after driver updates." />
-            </StackPanel>
+                Background="#0F1115"
+                BorderBrush="#1E2128"
+                BorderThickness="0,1,0,0"
+                Padding="36,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="RestoreButton"
+                            Content="Restore Defaults"
+                            Width="166"
+                            Margin="0,0,12,0"
+                            IsEnabled="False"
+                            Style="{StaticResource VillaSecondaryButton}"
+                            Click="RestoreButton_Click" />
+
+                    <Button x:Name="TuneButton"
+                            Content="Tune CS2"
+                            Width="168"
+                            IsEnabled="False"
+                            Style="{StaticResource VillaPrimaryButton}"
+                            Click="TuneButton_Click" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Rectangle x:Name="StatusIndicatorDot" Width="6" Height="6" Fill="#E5E7EB" Margin="0,0,10,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StatusText"
+                               Text="Initializing..."
+                               Foreground="#A7AEBC"
+                               FontSize="12.5"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </DockPanel>
         </Border>
-
-        <TextBlock x:Name="StatusText"
-                   Grid.Row="6"
-                   Text="Initializing..."
-                   Foreground="{StaticResource TextSecondaryBrush}"
-                   FontSize="12.5"
-                   TextWrapping="Wrap" />
-
-        <Grid Grid.Row="8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="12" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <Button x:Name="RestoreButton"
-                    Grid.Column="0"
-                    Content="Restore My Defaults"
-                    Style="{StaticResource SecondaryActionButton}"
-                    IsEnabled="False"
-                    Click="RestoreButton_Click" />
-
-            <Button x:Name="TuneButton"
-                    Grid.Column="2"
-                    Content="Tune CS2"
-                    Style="{StaticResource PrimaryActionButton}"
-                    IsEnabled="False"
-                    Click="TuneButton_Click" />
-        </Grid>
     </Grid>
 </Window>
