@@ -6,3 +6,6 @@ dist/
 *.user
 *.suo
 *.pdb
+initial_cs2_backup.json
+last_before_tune_backup.json
+settings.json

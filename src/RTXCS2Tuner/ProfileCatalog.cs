@@ -14,9 +14,19 @@ internal readonly record struct QwordEntry(uint Id, ulong Value);
 
 internal static class ProfileCatalog
 {
+    public const uint UploadRingLimitSettingId = 0x00DB3858u;
+
+    public static uint ComputeUploadRingLimitBytes(uint memoryBusBits) => memoryBusBits switch
+    {
+        >= 320u => 0x00200000u,
+        >= 256u => 0x00100000u,
+        >= 192u => 0x00080000u,
+        _ => 0x00040000u
+    };
+
     private static readonly DwordEntry[] BaseEntries =
     [
-        new(0x0005F511u, 0x00000001u),
+        new(0x0005F511u, 0x42563729u),
         new(0x0005F512u, 0x53855200u),
         new(0x0005F543u, 0x00000002u),
         new(0x0007FBB6u, 0x00000001u),
@@ -45,11 +55,10 @@ internal static class ProfileCatalog
         new(0x00C63A79u, 0x00000001u),
         new(0x00C96F61u, 0x00000000u),
         new(0x00C9983Cu, 0x00000001u),
-        new(0x00C9983Du, 0x00000001u),
+        new(0x00C9983Du, 0x00000010u),
         new(0x00CE2691u, 0x00000014u),
         new(0x00D04375u, 0x00000005u),
         new(0x00DB3853u, 0x00000003u),
-        new(0x00DB3858u, 0x00000001u),
         new(0x00E73211u, 0x00000001u),
         new(0x00EA83C5u, 0x83B7BC1Au),
         new(0x00EFFEDFu, 0x00000003u),
@@ -149,20 +158,30 @@ internal static class ProfileCatalog
         new(0x00ABAE7Eu, 0x00000001u),
     ];
 
-    private static readonly uint[] AlwaysClearedIds =
-    [
-        0x00523DDFu,
-        0x00688634u,
-    ];
+    public static IReadOnlySet<uint> AllManagedIds { get; } = BuildAllManagedIds();
 
-    public static (IReadOnlyList<DwordEntry> Dwords, IReadOnlyList<QwordEntry> Qwords, IReadOnlyList<uint> ExcludedIds) BuildForSeries(RtxSeries series)
+    private static HashSet<uint> BuildAllManagedIds()
     {
-        var dwords = new List<DwordEntry>(BaseEntries.Length + 10);
+        var ids = new HashSet<uint> { UploadRingLimitSettingId };
+        foreach (var e in BaseEntries) ids.Add(e.Id);
+        foreach (var e in Series30PlusDwordEntries) ids.Add(e.Id);
+        foreach (var e in Series30PlusQwordEntries) ids.Add(e.Id);
+        foreach (var e in Series40PlusDwordEntries) ids.Add(e.Id);
+        foreach (var e in Series20ExactDwordEntries) ids.Add(e.Id);
+        foreach (var e in Series30ExactDwordEntries) ids.Add(e.Id);
+        foreach (var e in Series40ExactDwordEntries) ids.Add(e.Id);
+        foreach (var e in Series50ExactDwordEntries) ids.Add(e.Id);
+        return ids;
+    }
+
+    public static (IReadOnlyList<DwordEntry> Dwords, IReadOnlyList<QwordEntry> Qwords, IReadOnlyList<uint> ExcludedIds) BuildForSeries(RtxSeries series, uint memoryBusBits = 0)
+    {
+        var dwords = new List<DwordEntry>(BaseEntries.Length + 11);
         var qwords = new List<QwordEntry>(1);
-        var excluded = new List<uint>(16);
+        var excluded = new List<uint>(14);
 
         dwords.AddRange(BaseEntries);
-        excluded.AddRange(AlwaysClearedIds);
+        dwords.Add(new DwordEntry(UploadRingLimitSettingId, ComputeUploadRingLimitBytes(memoryBusBits)));
 
         if (series >= RtxSeries.Series30)
         {
